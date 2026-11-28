@@ -18,6 +18,10 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
+.side-detail .sd-two div[style*="minmax(220px"] > div{padding:3px 6px!important;font-size:11px!important}.side-detail .sd-two div[style*="minmax(220px"] > div > span:last-child{font-size:10px!important}
+.side-detail .sd-two div[style*="minmax(220px"] > div{justify-content:space-between!important}
+.side-detail div[style*="minmax(220px"] > div{padding:3px 7px!important;gap:4px!important;font-size:11.5px!important}.side-detail div[style*="minmax(220px"] > div > span:last-child{font-size:10.5px!important}.side-detail div[style*="minmax(220px"] > div > span:first-child > span:not(.vi-name){flex:none;margin-left:3px!important;font-size:8px!important;padding:0 2px!important;letter-spacing:.04em!important}.side-detail div[style*="minmax(220px"]{gap:4px!important}
+.side-detail div[style*="minmax(220px"] > div > span:first-child{min-width:0;overflow:hidden}.side-detail .vi-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .zfold:hover .zf-act{color:#E6E8EA}.zfold:focus-visible{outline:1px solid #F0B43C88;outline-offset:2px}
 .sp-search input:focus{border-color:#F0B43C88!important}.sp-search input::placeholder{color:#6A7076}
 .zt{min-width:0;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:10px}
@@ -66,8 +70,8 @@ button{font:inherit}
 .side-detail div[style*="width: 76px"]{width:46px!important;height:46px!important;border-width:2px!important}
 .side-detail div[style*="font-size: 32px"]{font-size:17px!important;line-height:1.15!important}
 .side-detail div[style*="minmax(220px"]{grid-template-columns:1fr!important;gap:4px!important}
-.side-detail div[style*="minmax(220px"]{display:flex!important;flex-wrap:wrap;align-content:flex-start}
-.side-detail div[style*="minmax(220px"] > div{padding:3px 9px!important;font-size:11.5px!important;border-radius:999px!important;gap:6px!important;justify-content:flex-start!important}
+.side-detail div[style*="minmax(220px"]{display:flex!important;flex-wrap:wrap;align-content:flex-start}.side-detail .sd-two div[style*="minmax(220px"]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:start}
+.side-detail div[style*="minmax(220px"] > div{padding:3px 9px!important;font-size:11.5px!important;border-radius:999px!important;gap:6px!important;justify-content:flex-start!important;min-width:0}
 .side-detail div[style*="minmax(220px"] > div > span:last-child{color:#A9AFB4;font-size:11px}
 .side-detail div[style*="grid-template-columns: 90px"]{grid-template-columns:88px minmax(0,1fr) 46px!important;gap:6px!important;padding:2px 0!important}
 .side-detail div[style*="grid-template-columns: 90px"] span{font-size:12px!important}
@@ -85,14 +89,14 @@ button{font:inherit}
 .side-detail{gap:10px!important;}.sd-valid,.sd-gp,.sd-drops{margin-top:5px}.side-detail{flex:1 1 auto;min-height:0;overflow:hidden;margin-right:-16px;padding-right:16px}
 .side-detail > *{flex:none}
 .sd-valid{display:flex;flex-direction:column;min-height:0;flex:0 1 auto!important}
-.sd-valid > div[style*="minmax(220px"]{max-height:196px;overflow-y:auto;margin-right:-14px;padding-right:14px}
+.sd-valid > div[style*="minmax(220px"]{overflow:visible}
 .sd-drops{flex:1 1 0!important;min-height:70px;overflow-y:auto;margin-right:-14px;padding-right:14px}
 .sd-drops > div:first-child{position:sticky;top:0;background:#0F1113;z-index:1;padding-bottom:4px;margin-bottom:0!important}
 .sd-drops thead th{position:sticky;top:18px;background:#0F1113;z-index:1}
 @media (max-width:720px){.side-box:has(.side-detail){min-height:660px!important}}
 .vi-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .side-detail div[style*="minmax(220px"] > div{max-width:100%;box-sizing:border-box}
-@media (max-width:720px){.side-detail div[style*="minmax(220px"] > div{max-width:calc(50% - 3px)}}
+@media (max-width:720px){.side-detail div[style*="minmax(220px"] > div{max-width:100%}}
 .side-detail div[style*="minmax(220px"] > div > span:first-child > span:not(.vi-name){flex:none;margin-left:4px!important;font-size:9px!important;padding:0 3px!important}
 .jp-dot{width:8px;height:8px;border-radius:50%;background:#3BD47A;box-shadow:0 0 8px #3BD47A;flex:none}
 @keyframes closeSpin{to{transform:rotate(360deg)}}
@@ -254,7 +258,7 @@ button{font:inherit}
 </div>
 
 </div>
-<div class="sd-valid">
+<div class="{{sel.validCls}}">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #F0B43C; margin-bottom: 6px">VALID DROPS</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px">
 <template data-for="sel.valid" data-as="v">
@@ -442,7 +446,7 @@ class Component extends DCLogic {
     D.standings = D.teams.map((t, k) => { const held = D.bosses.filter(b => b.h === k).length, zones = D.zones.filter(z => z.ctl === k).length;
       return { team: k, held, zones, pts: held + 2 * zones, gp: D.bosses.reduce((a, b) => a + (b.totals[k] || 0), 0) }; });
     const T = D.teams;
-    const SHORTI = (n) => { const X = { 'twisted bow': 'tbow', 'scythe of vitur': 'scythe', 'sanguinesti staff': 'sang', "tumeken's shadow": 'shadow', 'dragon hunter crossbow': 'dhcb', 'avernic defender hilt': 'avernic', 'dragon claws': 'claws', 'alchemical hydra heads': 'hydra heads', "executioner's axe head": 'axe head', 'confliction gauntlets': 'confliction', 'twisted ancestral colour kit': 'anc. kit', 'sanguine ornament kit': 'sang kit', 'black tourmaline core': 'tourmaline', 'pristine spider silk': 'spider silk', 'dragonbone necklace': 'bone necklace', 'dagannoth prime / supreme / rex': 'dk pets', 'venenatis spiderling': 'spiderling', 'prince black dragon': 'pbd', 'tonalztics of ralos': 'ralos', 'enhanced crystal weapon seed': 'enh. seed', 'crystal weapon seed': 'weapon seed', 'crystal armour seed': 'armour seed', 'trident of the seas': 'trident' };
+    const SHORTI = (n) => { const X = { "dinh's bulwark": 'bulwark', 'twisted buckler': 'buckler', 'arcane prayer scroll': 'arcane', 'metamorphic dust': 'dust', 'eclipse moon tassets': 'eclipse legs', 'twisted ancestral colour kit': 'anc kit', 'dual macuahuitl': 'macuahuitl', 'eclipse atlatl': 'atlatl', "dharok's greataxe": 'dharok axe', "dharok's platelegs": 'dharok legs', "dharok's platebody": 'dharok body', "dharok's helm": 'dharok helm', "ahrim's robetop": 'ahrim top', "ahrim's robeskirt": 'ahrim skirt', "ahrim's hood": 'ahrim hood', "ahrim's staff": 'ahrim staff', "karil's leathertop": 'karil top', "karil's leatherskirt": 'karil skirt', "karil's crossbow": 'karil xbow', "karil's coif": 'karil coif', "torag's platebody": 'torag body', "torag's platelegs": 'torag legs', "torag's helm": 'torag helm', "torag's hammers": 'torag hammers', "verac's plateskirt": 'verac skirt', "verac's brassard": 'verac top', "verac's helm": 'verac helm', "verac's flail": 'verac flail', "guthan's platebody": 'guthan body', "guthan's chainskirt": 'guthan skirt', "guthan's helm": 'guthan helm', "guthan's warspear": 'guthan spear', 'twisted bow': 'tbow', 'scythe of vitur': 'scythe', 'sanguinesti staff': 'sang', "tumeken's shadow": 'shadow', 'dragon hunter crossbow': 'dhcb', 'avernic defender hilt': 'avernic', 'dragon claws': 'claws', 'alchemical hydra heads': 'hydra heads', "executioner's axe head": 'axe head', 'confliction gauntlets': 'confliction', 'twisted ancestral colour kit': 'anc. kit', 'sanguine ornament kit': 'sang kit', 'black tourmaline core': 'tourmaline', 'pristine spider silk': 'spider silk', 'dragonbone necklace': 'bone necklace', 'dagannoth prime / supreme / rex': 'dk pets', 'venenatis spiderling': 'spiderling', 'prince black dragon': 'pbd', 'tonalztics of ralos': 'ralos', 'enhanced crystal weapon seed': 'enh. seed', 'crystal weapon seed': 'weapon seed', 'crystal armour seed': 'armour seed', 'trident of the seas': 'trident' };
       let t = n.replace(/ \((damaged|uncharged|empty|tarnished|full)\)/g, '').replace(/^pet /, '');
       if (X[t]) return X[t];
       return t.replace('ancestral robe ', 'anc. ').replace('ancestral ', 'anc. ').replace('justiciar ', 'justi ').replace("inquisitor's ", 'inq. ').replace('sunfire fanatic ', 'sunfire ').replace('spirit angler ', 'angler ').replace(' moon ', ' ').replace('element staff crown', 'crown')
@@ -678,7 +682,7 @@ class Component extends DCLogic {
         style: 'cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:28px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid ' + (on ? '#F0B43C99' : '#24282C') + ';' + (on ? 'background:#F0B43C1F;color:#F0B43C' : 'background:transparent;color:#B9BEC2'),
         pick: () => this.setState({ zoneOpen: k === 'all' ? null : (st.zoneOpen === k ? null : k), side: 'bosses' }) };
     });
-    let sel = { locked: false, valid: [], noValid: false, hvt: false, name: '', zone: '', status: '', color: '#8E9A93', rows: [], drops: [], empty: false };
+    let sel = { validCls: 'sd-valid', locked: false, valid: [], noValid: false, hvt: false, name: '', zone: '', status: '', color: '#8E9A93', rows: [], drops: [], empty: false };
     if (st.picked !== null) {
       const b = D.bosses[st.picked];
       const mx = Math.max(1, ...b.totals);
@@ -688,7 +692,7 @@ class Component extends DCLogic {
       sel = {
         name: b.name, zone: b.zone, hvt: b.big, locked: b.lk,
         valid: (D.items[b.name] || []).map(([item, v, set, kind]) => ({ item: SHORTI(item), full: item, set: false, tbd: kind === 'S' || kind === 'P', pet: kind === 'PET', cap: v > D.cap, val: fmt(Math.min(v, D.cap)) })),
-        noValid: !(D.items[b.name] || []).length,
+        noValid: !(D.items[b.name] || []).length, validCls: 'sd-valid' + ((D.items[b.name] || []).length >= 12 ? ' sd-two' : ''),
         color: BO && !b.lk ? '#4A5056' : (b.h >= 0 ? T[b.h].color : '#8E9A93'), spec: SID(b),
         status: BO ? (b.lk ? 'Locked by ' + T[b.h].name : 'Signal lost') : (b.h < 0 ? 'Uncontrolled' : 'Contained by ' + T[b.h].name),
         rows: order.map(i => ({ name: T[i].name, color: T[i].color, val: b.totals[i] ? fmt(b.totals[i]) : '—',
