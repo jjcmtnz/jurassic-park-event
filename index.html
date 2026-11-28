@@ -43,9 +43,9 @@ button{font:inherit}
 .ring-close{position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,var(--c,#F6F0DE) 0 80deg,transparent 80deg 360deg);-webkit-mask:radial-gradient(circle closest-side,transparent 82%,#000 84%);mask:radial-gradient(circle closest-side,transparent 82%,#000 84%);animation:closeSpin 7s linear infinite}
 .jp-title{font-size:clamp(17px,4.6vw,34px);letter-spacing:clamp(.06em,1vw,.2em)}
 @media (max-width:520px){.jp-rule{display:none}.jp-head{grid-template-columns:0 minmax(0,1fr) 34px!important;gap:8px!important}.jp-music{width:34px!important;height:34px!important}.jp-title{font-size:16px!important;letter-spacing:.08em!important}.jp-sub span{font-size:9px!important;letter-spacing:.18em!important}}
-.st-grid{display:grid;grid-template-columns:64px minmax(0,1fr) 104px 104px 128px 96px 76px;align-items:center;column-gap:8px}
+.st-grid{display:grid;grid-template-columns:minmax(0,1fr) 104px 104px 128px 96px 76px;align-items:center;column-gap:8px}
 .st-sub{display:none}
-@media (max-width:720px){.st-grid{grid-template-columns:40px minmax(0,1fr) auto}.st-stat{display:none!important}.st-sub{display:flex}.st-panel{padding-left:14px!important}}
+@media (max-width:720px){.st-grid{grid-template-columns:minmax(0,1fr) auto}.st-stat{display:none!important}.st-sub{display:flex}.st-panel{padding-left:14px!important}}
 .zwrap{position:absolute;inset:0;pointer-events:none;transform-origin:0 0;transition:transform .35s ease}.zwrap .hv-pin,.zwrap .hv-label,.zwrap .hv-zone{pointer-events:auto}
 .legend-sm{zoom:.78}.legend-in{zoom:.8}
 @keyframes lockPulse{0%,100%{box-shadow:0 0 0 1px #0B2A1C,0 0 4px 0 color-mix(in srgb,var(--c) 30%,transparent),0 3px 6px #00000080}50%{box-shadow:0 0 0 1px #0B2A1C,0 0 16px 4px color-mix(in srgb,var(--c) 70%,transparent),0 3px 6px #00000080}}
@@ -343,12 +343,11 @@ button{font:inherit}
 <template data-if="notBo">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div class="st-grid" style="padding: 4px 16px 2px 20px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #6A7076">
-<span>PLACE</span><span>TEAM</span><span class="st-stat" style="text-align: right; line-height: 1.35">SPECIMENS<br>ACTIVELY<br>CONTAINED</span><span class="st-stat" style="text-align: right; line-height: 1.35">ZONES<br>ACTIVELY<br>CONTROLLED</span><span class="st-stat" style="text-align: right; line-height: 1.35">LOCKED<br>SPECIMENS</span><span class="st-stat" style="text-align: right; line-height: 1.35">TOTAL<br>GP EARNED</span><span style="text-align: right">POINTS</span>
+<span>TEAM</span><span class="st-stat" style="text-align: right; line-height: 1.35">SPECIMENS<br>ACTIVELY<br>CONTAINED</span><span class="st-stat" style="text-align: right; line-height: 1.35">ZONES<br>ACTIVELY<br>CONTROLLED</span><span class="st-stat" style="text-align: right; line-height: 1.35">LOCKED<br>SPECIMENS</span><span class="st-stat" style="text-align: right; line-height: 1.35">TOTAL<br>GP EARNED</span><span style="text-align: right">POINTS</span>
 </div>
 <template data-for="standings" data-as="s">
 <div style="{{s.cardStyle}}">
 <div class="st-grid" style="padding: 12px 16px">
-<span style="{{s.placeStyle}}">{{s.place}}</span>
 <span style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
 <span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #F2F3F4"><span style="flex: none; width: 11px; height: 11px; border-radius: 50%; background: {{s.color}}; box-shadow: 0 0 8px {{s.color}}88"></span>{{s.name}}</span>
 <span class="st-sub" style="align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #A9AFB4"><button class="hv-cell" onClick="{{s.openB}}" aria-pressed="{{s.onB}}" style="background: none; border: 0; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; font-size: 12px; color: #C3C8CC"><b style="color: #E6E8EA">{{s.held}}</b> contained</button><button class="hv-cell" onClick="{{s.openZ}}" aria-pressed="{{s.onZ}}" style="background: none; border: 0; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; font-size: 12px; color: #C3C8CC"><b style="color: #E6E8EA">{{s.zones}}</b> zones</button><button class="hv-cell" onClick="{{s.openL}}" aria-pressed="{{s.onL}}" style="background: none; border: 0; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; display: flex; align-items: center; gap: 3px"><template data-for="s.locks" data-as="k"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="{{k.svg}}"><rect x="5" y="11" width="14" height="10" rx="2" style="{{k.body}}"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></template></button><span style="font-family: 'JetBrains Mono', monospace; color: #C3C8CC">{{s.gp}} GP</span></span>
@@ -360,7 +359,7 @@ button{font:inherit}
 <span style="font-family: 'Chakra Petch',sans-serif; font-size: 22px; font-weight: 700; text-align: right; color: #F2F3F4; line-height: 1">{{s.pts}}</span>
 </div>
 <template data-if="s.open">
-<div class="st-panel" style="padding: 4px 16px 14px 92px; background: #121416; border-top: 1px dashed #24282C">
+<div class="st-panel" style="padding: 4px 16px 14px 37px; background: #121416; border-top: 1px dashed #24282C">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8C9298; padding: 8px 0 8px">{{s.panelTitle}}</div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 <template data-for="s.panelItems" data-as="it"><button class="hv-cell" onClick="{{it.pick}}" style="display: flex; align-items: center; gap: 6px; background: #1A1D20; border: 1px solid #2B2F33; border-radius: 999px; padding: 4px 10px; font-size: 13px; color: #E6E8EA; cursor: pointer"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8C9298">{{it.tag}}</span>{{it.name}}<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AFB4">{{it.val}}</span></button></template>
@@ -618,7 +617,7 @@ class Component extends DCLogic {
       })(),
       held: s.held, zones: s.zones, locks: [0, 1, 2].map(k => { const used = k < D.bosses.filter(b => b.lk && b.h === s.team).length; return { svg: 'stroke:' + (used ? '#F6F0DE' : '#4A5056'), body: used ? 'fill:#F6F0DE;stroke:none' : 'fill:none' }; }),
       lockText: D.bosses.filter(b => b.lk && b.h === s.team).length + '/3',
-      cardStyle: 'border:1px solid ' + (i === 0 ? '#F0B43C55' : '#24282C') + ';border-radius:8px;overflow:hidden;background:linear-gradient(90deg,' + T[s.team].color + '1F 0%,' + T[s.team].color + '00 45%),#0F1113',
+      cardStyle: 'border:1px solid ' + '#24282C' + ';border-radius:8px;overflow:hidden;background:linear-gradient(90deg,' + T[s.team].color + '1F 0%,' + T[s.team].color + '00 45%),#0F1113',
       placeStyle: "font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.12em;color:" + (i === 0 ? '#F0B43C' : '#8C9298'),
       breakdown: s.held + ' specimens · ' + s.zones + ' zone' + (s.zones === 1 ? '' : 's'),
       gp: fmt(s.gp)
