@@ -7,6 +7,9 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
+.zt{min-width:0;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:10px}
+.side-detail div[style*="grid-template-columns: 90px"] > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-drops table{table-layout:fixed}.sd-drops th:first-child{width:38%}.sd-drops th:last-child{width:54px}.sd-drops td:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:620px){.mh-long{display:none}}
 @media (max-width:520px){.map-head{font-size:9px!important;letter-spacing:.08em!important}}
 .rl{position:relative;padding-left:14px}.rl::before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;border-radius:50%;background:#6E757B}
@@ -53,7 +56,7 @@ button{font:inherit}
 .side-detail div[style*="minmax(220px"]{display:flex!important;flex-wrap:wrap;align-content:flex-start}
 .side-detail div[style*="minmax(220px"] > div{padding:3px 9px!important;font-size:11.5px!important;border-radius:999px!important;gap:6px!important;justify-content:flex-start!important}
 .side-detail div[style*="minmax(220px"] > div > span:last-child{color:#A9AFB4;font-size:11px}
-.side-detail div[style*="grid-template-columns: 90px"]{grid-template-columns:54px minmax(0,1fr) 46px!important;gap:6px!important;padding:3px 0!important}
+.side-detail div[style*="grid-template-columns: 90px"]{grid-template-columns:88px minmax(0,1fr) 46px!important;gap:6px!important;padding:3px 0!important}
 .side-detail div[style*="grid-template-columns: 90px"] span{font-size:12px!important}
 .side-detail table{font-size:12px!important}.side-detail th,.side-detail td{padding:5px 3px!important}
 .side-detail th{font-size:10.5px!important}.side-detail td:first-child{white-space:nowrap}
@@ -66,11 +69,11 @@ button{font:inherit}
 *::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track{background:transparent}
 *::-webkit-scrollbar-thumb{background:#2E3236;border-radius:8px;border:2px solid #0F1113}*::-webkit-scrollbar-thumb:hover{background:#F0B43C99}
 .side-scroll:has(.side-detail){overflow:hidden!important}
-.side-detail{flex:1 1 auto;min-height:0;overflow:hidden}
+.side-detail{flex:1 1 auto;min-height:0;overflow:hidden;margin-right:-16px;padding-right:16px}
 .side-detail > *{flex:none}
 .sd-valid{display:flex;flex-direction:column;min-height:0;flex:0 1 auto!important}
-.sd-valid > div[style*="minmax(220px"]{max-height:196px;overflow-y:auto;padding-right:4px}
-.sd-drops{flex:1 1 0!important;min-height:70px;overflow-y:auto;padding-right:4px}
+.sd-valid > div[style*="minmax(220px"]{max-height:196px;overflow-y:auto;margin-right:-14px;padding-right:14px}
+.sd-drops{flex:1 1 0!important;min-height:70px;overflow-y:auto;margin-right:-14px;padding-right:14px}
 .sd-drops > div:first-child{position:sticky;top:0;background:#0F1113;z-index:1;padding-bottom:4px;margin-bottom:0!important}
 .sd-drops thead th{position:sticky;top:18px;background:#0F1113;z-index:1}
 @media (max-width:720px){.side-box:has(.side-detail){min-height:660px!important}}
@@ -147,7 +150,6 @@ button{font:inherit}
 </div>
 <template data-if="showWin">
 <div role="status" style="{{win.style}}">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.3em; color: #5BD18A">● ALL POWER RESTORED</div>
 <div style="font-family: 'Chakra Petch',sans-serif; font-size: clamp(26px, 5vw, 44px); font-weight: 700; letter-spacing: 0.06em; margin: 8px 0 4px; color: {{win.color}}">{{win.title}}</div>
 <div style="font-size: 17px; font-weight: 600; color: #E6E8EA">{{win.line}}</div>
 <div style="font-size: 13px; color: #A9AFB4; margin-top: 4px">{{win.sub}}</div>
@@ -158,7 +160,7 @@ button{font:inherit}
 </template>
 <div style="background: #141618; border: 1px solid {{panelBorder}}; border-radius: 14px; padding: 10px 14px 14px; box-shadow: inset 0 0 0 1px #00000080, 0 10px 30px #00000066{{panelGlow}}">
 <div class="map-head" style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 9px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298; white-space: nowrap; gap: 10px">
-<span style="display: flex; align-items: center; gap: 14px"><template data-if="notBo"><span style="display: flex; align-items: center; gap: 6px; color: #FF5A47"><span class="jp-dot" style="width: 6px; height: 6px; background: #FF5A47; box-shadow: 0 0 6px #FF5A47"></span>LOCKDOWN IN EFFECT</span></template><template data-if="bo"><span style="display: flex; align-items: center; gap: 6px; color: #FF6B5B"><span class="bo-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #FF4D3D; flex: none"></span>NO SIGNAL</span></template></span>
+<span style="display: flex; align-items: center; gap: 14px"><template data-if="notBo"><template data-if="notWin"><span style="display: flex; align-items: center; gap: 6px; color: #FF5A47"><span class="jp-dot" style="width: 6px; height: 6px; background: #FF5A47; box-shadow: 0 0 6px #FF5A47"></span>LOCKDOWN IN EFFECT</span></template><template data-if="showWin"><span style="display: flex; align-items: center; gap: 6px; color: #5BD18A"><span class="jp-dot" style="width: 6px; height: 6px"></span>LOCKDOWN COMPLETE</span></template></template><template data-if="bo"><span style="display: flex; align-items: center; gap: 6px; color: #FF6B5B"><span class="bo-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #FF4D3D; flex: none"></span>NO SIGNAL</span></template></span>
 <template data-if="fenceDown"><span style="color: #D7DCE0">⚠ {{fenceDownText}}</span></template>
 
 </div>
@@ -291,7 +293,7 @@ button{font:inherit}
 <template data-for="zoneRows" data-as="z">
 <div style="border-top: 1px solid #202326">
 <button class="hv-row" onClick="{{z.toggle}}" onMouseEnter="{{z.enter}}" onMouseLeave="{{z.leave}}" aria-expanded="{{z.expanded}}" style="width: 100%; text-align: left; background: none; border: 0; color: #E6E8EA; cursor: pointer; padding: 10px 0">
-<div style="display: flex; justify-content: space-between; align-items: center; font-size: 15px"><span style="font-weight: 700">Zone {{z.num}}</span><span style="{{z.badge}}">{{z.ctl}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 15px"><span style="font-weight: 700; white-space: nowrap">Zone {{z.num}}</span><span class="zt" style="{{z.badge}}">{{z.ctl}}</span></div>
 <div style="display: flex; gap: 3px; margin-top: 8px" role="img" aria-label="{{z.aria}}">
 <template data-for="z.meter" data-as="m"><div style="{{m.style}}"></div></template>
 </div>
@@ -313,7 +315,7 @@ button{font:inherit}
 <template data-if="showBosses">
 <div style="display: flex; flex-direction: column">
 <template data-for="bossList" data-as="g">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298; padding: 10px 0 4px; border-top: 1px solid #202326; display: flex; justify-content: space-between; align-items: center"><span>ZONE {{g.num}}</span><span style="{{g.ctlStyle}}">{{g.ctl}}</span></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298; padding: 10px 0 4px; border-top: 1px solid #202326; display: flex; justify-content: space-between; align-items: center"><span style="white-space: nowrap">ZONE {{g.num}}</span><span class="zt" style="{{g.ctlStyle}}">{{g.ctl}}</span></div>
 <template data-for="g.rows" data-as="b">
 <button class="hv-line" onClick="{{b.pick}}" onMouseEnter="{{b.enter}}" onMouseLeave="{{b.leave}}" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-radius: 4px; color: #E6E8EA; cursor: pointer; padding: 5px 6px; font-size: 13px">
 <span style="display: flex; align-items: center; gap: 6px; min-width: 0"><span style="flex: none; width: 19px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #6A7076">{{b.spec}}</span><template data-if="b.locked"><span style="{{b.lockBadge}}"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#0A0B0C" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#0A0B0C" stroke="none"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span></template><template data-if="b.unlocked"><span style="{{b.dot}}"></span></template><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{b.name}}</span><template data-if="b.hvt"><svg width="14" height="10" viewBox="0 0 16 11" aria-hidden="true" style="flex: none"><path d="M1.5 9.5 L1 2.5 L5 5.5 L8 1 L11 5.5 L15 2.5 L14.5 9.5 Z" fill="#F0B43C" stroke="#0A0B0C" stroke-width="1.3" stroke-linejoin="round"></path></svg></template><template data-if="b.locked"><span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 8px; font-weight: 700; letter-spacing: 0.06em; color: #0A0B0C; background: #F6F0DE; border-radius: 3px; padding: 1px 3px">LOCKED</span></template></span>
@@ -469,7 +471,7 @@ class Component extends DCLogic {
     const fmatch = (b) => st.filter === 'all' || (st.filter === 'unc' && b.h < 0) || (st.filter === 'lock' && b.lk) || String(b.h) === st.filter;
     const zoneByNum = {}; D.zones.forEach(z => { zoneByNum[z.num] = z; });
     const bossList = D.zones.map(z => z.num).filter(n => st.side !== 'bosses' || st.zoneOpen === null || n === st.zoneOpen).sort((a, c) => a - c).map(n => ({ num: n,
-      ctl: zoneByNum[n].ctl >= 0 ? '⚡ SECURED · ' + T[zoneByNum[n].ctl].name.toUpperCase() : (zoneByNum[n].counts.some(v => v > 0) ? '⚠ FENCE DOWN · TIED' : '⚠ FENCE DOWN'),
+      ctl: zoneByNum[n].ctl >= 0 ? '⚡ ' + T[zoneByNum[n].ctl].name.toUpperCase() : (zoneByNum[n].counts.some(v => v > 0) ? '⚠ FENCE DOWN · TIED' : '⚠ FENCE DOWN'),
       ctlStyle: 'font-family:\'JetBrains Mono\',monospace;font-size:9.5px;font-weight:600;letter-spacing:.14em;white-space:nowrap;padding:2px 7px;border-radius:4px;' + (zoneByNum[n].ctl >= 0 ? 'color:' + T[zoneByNum[n].ctl].color + ';background:' + T[zoneByNum[n].ctl].color + '1A;border:1px solid ' + T[zoneByNum[n].ctl].color + '55' : 'color:#D7DCE0;background:#D7DCE014;border:1px solid #D7DCE044'),
       rows: D.bosses.map((b, i) => ({ b, i })).filter(o => o.b.zone === n && fmatch(o.b)).sort((p, q) => SPEC.get(p.b.name) - SPEC.get(q.b.name)).map(({ b, i }) => ({
         spec: SID(b), name: b.name, hvt: b.big, locked: b.lk, unlocked: !b.lk, lockBadge: b.lk ? 'flex:none;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:' + T[b.h].color : '', holder: b.h >= 0 ? T[b.h].name : 'Uncontrolled', gp: b.h >= 0 ? fmt(b.totals[b.h]) : '—',
@@ -592,7 +594,7 @@ class Component extends DCLogic {
         open, bosses, expanded: open ? 'true' : 'false', chev: open ? '▲ hide specimens' : '▼ show specimens',
         toggle: () => toggleZone(z.num, 'zones'), enter: () => { if (this.state.hovZone !== z.num) this.setState({ hovZone: z.num }); }, leave: () => { if (this.state.hovZone !== null) this.setState({ hovZone: null }); },
         num: z.num, ...raceOf(z),
-        ctl: z.ctl >= 0 ? '⚡ SECURED · ' + T[z.ctl].name.toUpperCase() : '⚠ FENCE DOWN', controlled: z.ctl >= 0,
+        ctl: z.ctl >= 0 ? '⚡ ' + T[z.ctl].name.toUpperCase() : '⚠ FENCE DOWN', controlled: z.ctl >= 0,
         badge: 'display:inline-block;font-family:\'JetBrains Mono\',monospace;font-size:9.5px;font-weight:600;letter-spacing:.14em;white-space:nowrap;padding:2px 7px;border-radius:4px;' + (z.ctl >= 0 ? 'color:' + T[z.ctl].color + ';background:' + T[z.ctl].color + '1A;border:1px solid ' + T[z.ctl].color + '55' : 'color:#D7DCE0;background:#D7DCE014;border:1px solid #D7DCE044'),
         color: z.ctl >= 0 ? T[z.ctl].color : '#8C9298',
         aria: z.counts.map((c, i) => T[i].name + ' ' + c).join(', ') + ' of 8',
@@ -667,7 +669,7 @@ class Component extends DCLogic {
         return { bo: BO, notBo: !BO, gridTicks, zoomStyle, showToggle: MAPBIG || ZOOM, mapBig: MAPBIG, notBoBig: !BO && MAPBIG, legendIn: MAPBIG, legendOut: !MAPBIG, toggleScale: MAPBIG ? '' : 'transform:scale(.72);transform-origin:top right;', refOpen: st.refOpen, toggleRef: () => this.setState({ refOpen: !st.refOpen }),
       sceneBtns: [['start', 'START'], ['mid', 'MID'], ['end', 'END']].map(([k, label]) => ({ label, on: SC === k, style: segStyle(SC === k), pick: () => this.setState({ scene: k, picked: null, stand: null }) })),
       winBtns: [[false, 'OFF'], [true, 'ON']].map(([v, label]) => ({ label, on: !!st.win === v, style: segStyle(!!st.win === v), pick: () => this.setState({ win: v }) })),
-      showWin: !!st.win && !BO, win: (() => { const R = D.standings.slice().sort((p, q) => q.pts - p.pts || q.held - p.held || q.gp - p.gp); const a = R[0], b = R[1]; const same = (x) => x.pts === a.pts && x.held === a.held && Math.abs(x.gp - a.gp) < 0.001; const tie = same(b);
+      showWin: !!st.win && !BO, notWin: !st.win, win: (() => { const R = D.standings.slice().sort((p, q) => q.pts - p.pts || q.held - p.held || q.gp - p.gp); const a = R[0], b = R[1]; const same = (x) => x.pts === a.pts && x.held === a.held && Math.abs(x.gp - a.gp) < 0.001; const tie = same(b);
         let big = null; D.bosses.forEach(bb => (bb.drops || []).forEach(d => { if (!big || d.v > big.v) big = { ...d, boss: bb.name }; }));
         const c = T[a.team].color;
         return { color: tie ? '#F2F3F4' : c, title: tie ? 'IT\'S A TIE' : T[a.team].name.toUpperCase() + ' WINS',
