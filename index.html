@@ -487,7 +487,8 @@ class Component extends DCLogic {
       e.v = Math.max(e.v, v); if (!e.src.includes(boss)) e.src.push(boss);
     }));
     const IQ = NORM(st.iq);
-    const itemList = Object.values(itemMap).filter(e => !IQ || NORM(e.name).includes(IQ)).sort((a, c) => a.name.localeCompare(c.name)).map(e => ({
+    const itemHay = (e) => NORM(e.name + ' ' + (e.kind === 'PET' ? 'pet' : '') + ' ' + (e.kind === 'S' || e.kind === 'P' ? 'tbd' : '') + ' ' + (e.v > D.cap ? 'cap' : '') + ' ' + e.src.join(' '));
+    const itemList = Object.values(itemMap).filter(e => !IQ || itemHay(e).includes(IQ)).sort((a, c) => a.name.localeCompare(c.name)).map(e => ({
       name: e.name, val: fmt(Math.min(e.v, D.cap)), title: e.name + ' — ' + e.src.join(', '),
       cap: e.v > D.cap, tbd: e.kind === 'S' || e.kind === 'P', pet: e.kind === 'PET' }));
     const bossList = D.zones.map(z => z.num).filter(n => st.side !== 'bosses' || st.zoneOpen === null || n === st.zoneOpen).sort((a, c) => a - c).map(n => ({ num: n,
