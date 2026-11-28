@@ -81,18 +81,18 @@ button{font:inherit}
 .side-detail th{font-size:10.5px!important}.side-detail td:first-child{white-space:nowrap}
 .side-detail div[style*="font-size: 14px; font-weight: 700; margin-top: 2px"]{font-size:12.5px!important}
 .side-detail div[style*="display: flex; gap: 16px; align-items: center"]{gap:12px!important}
-.side-detail div[style*="display: flex; gap: 16px; align-items: center"] > div:last-child{min-width:0;height:86px;display:flex;flex-direction:column;justify-content:center}
+.side-detail div[style*="display: flex; gap: 16px; align-items: center"] > div:last-child{min-width:0;height:64px;display:flex;flex-direction:column;justify-content:center}
 .side-detail div[style*="font-size: 14px; font-weight: 700; margin-top: 2px"]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
-.side-detail div[style*="display: flex; gap: 16px; align-items: center"]{height:86px}
+.side-detail div[style*="display: flex; gap: 16px; align-items: center"]{height:64px}
 *{scrollbar-width:thin;scrollbar-color:#2E3236 transparent}
 *::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track{background:transparent}
 *::-webkit-scrollbar-thumb{background:#2E3236;border-radius:8px;border:2px solid #0F1113}*::-webkit-scrollbar-thumb:hover{background:#F0B43C99}
-.side-scroll:has(.side-detail){overflow:hidden!important}
-.side-detail{gap:10px!important;}.sd-valid,.sd-gp,.sd-drops{margin-top:5px}.side-detail{flex:1 1 auto;min-height:0;overflow:hidden;margin-right:-16px;padding-right:16px}
+
+.side-detail{gap:10px!important;}.sd-valid,.sd-gp,.sd-drops{margin-top:5px}.side-detail{flex:1 0 auto;min-height:0;margin-right:-16px;padding-right:16px}
 .side-detail > *{flex:none}
-.sd-valid{display:flex;flex-direction:column;min-height:0;flex:0 1 auto!important}
+.sd-valid{display:flex;flex-direction:column;flex:none!important}
 .sd-valid > div[style*="minmax(220px"]{overflow:visible}
-.sd-drops{flex:1 1 0!important;min-height:70px;overflow-y:auto;margin-right:-14px;padding-right:14px}
+.sd-drops{flex:1 1 0!important;min-height:104px;overflow-y:auto;margin-right:-14px;padding-right:14px}
 .sd-drops > div:first-child{position:sticky;top:0;background:#0F1113;z-index:1;padding-bottom:4px;margin-bottom:0!important}
 .sd-drops thead th{position:sticky;top:18px;background:#0F1113;z-index:1}
 @media (max-width:720px){.side-box:has(.side-detail){min-height:660px!important}}
@@ -121,6 +121,8 @@ button{font:inherit}
 @media (max-width:860px) and (min-width:521px){.jp-title{font-size:24px!important;letter-spacing:.12em!important}.jp-rule{width:18px!important}}
 @media (max-width:660px) and (min-width:521px){.jp-rule{display:none!important}.jp-title{font-size:19px!important;letter-spacing:.08em!important}}
 @media (max-width:380px){.jp-title{font-size:13.5px!important;letter-spacing:.06em!important}}
+.side-detail div[style*="minmax(220px"] > div{padding-top:2px!important;padding-bottom:2px!important}.side-detail div[style*="minmax(220px"]{gap:3px 4px!important}
+.side-detail .sd-two div[style*="minmax(220px"] > div{padding-top:1px!important;padding-bottom:1px!important;line-height:1.35}.side-detail .sd-two div[style*="minmax(220px"]{gap:3px 4px!important}
 </style>
 
 </head>
@@ -278,22 +280,23 @@ button{font:inherit}
 <div style="position: sticky; top: -16px; z-index: 3; margin: -16px 0 4px; padding: 16px 0 10px; background: #0F1113; border-bottom: 1px solid #202326"><div style="display: flex; gap: 4px"><button class="hv-tab" onClick="{{tabB}}" aria-pressed="{{tabBOn}}" style="{{tabBStyle}}">ZONES</button><button class="hv-tab" onClick="{{tabS}}" aria-pressed="{{tabSOn}}" aria-disabled="{{tabSDis}}" style="{{tabSStyle}}">SPECIMEN</button><button class="hv-tab" onClick="{{tabI}}" aria-pressed="{{tabIOn}}" style="{{tabIStyle}}">ITEMS</button></div></div>
 <template data-if="open">
 <div class="side-detail" style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><span></span><span style="display: flex; align-items: center; gap: 8px"><template data-if="sel.hvt"><span style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; background: #F0B43C; color: #0A0B0C; border-radius: 3px; padding: 1px 5px; line-height: 1.4; letter-spacing: 0.1em">HVT</span></template><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.18em; color: #F0B43C; white-space: nowrap">{{sel.spec}} · ZONE {{sel.zone}}</span></span></div>
+
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
 <div style="display: flex; gap: 16px; align-items: center">
 <div style="flex: none; position: relative; width: 76px; height: 76px; border-radius: 50%; background: {{sel.color}}; border: 3px solid #F6F0DE; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #0D0F10"><template data-if="sel.hvt"><svg class="sd-crown" viewBox="0 0 16 11" aria-label="HVT" style="position: absolute; left: 50%; top: -13px; width: 22px; height: 15px; transform: translateX(-50%); overflow: visible"><path d="M1.5 9.5 L1 2.5 L5 5.5 L8 1 L11 5.5 L15 2.5 L14.5 9.5 Z" fill="#F0B43C" stroke="#0A0B0C" stroke-width="1.3" stroke-linejoin="round"></path></svg></template></div>
 <div>
 <div style="display: flex; align-items: center; gap: 10px"><div style="font-family: 'Chakra Petch',sans-serif; font-size: 32px; font-weight: 600; line-height: 1.05; color: #ECEEF0; text-transform: uppercase; letter-spacing: 0.04em">{{sel.name}}</div><template data-if="sel.locked"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F6F0DE" stroke-width="2.4" stroke-linecap="round" aria-label="Locked" style="flex: none"><rect x="5" y="11" width="14" height="10" rx="2" fill="#F6F0DE" stroke="none"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></template></div>
 <div style="font-size: 14px; font-weight: 700; margin-top: 2px; color: {{sel.color}}"><span>{{sel.status}}</span></div>
+<div style="display: flex; align-items: center; gap: 7px; margin-top: 4px"><template data-if="sel.hvt"><span style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; background: #F0B43C; color: #0A0B0C; border-radius: 3px; padding: 1px 5px; line-height: 1.4; letter-spacing: 0.1em">HVT</span></template><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #F0B43C; white-space: nowrap">{{sel.spec}} · ZONE {{sel.zone}}</span></div>
 </div>
 </div>
 
 </div>
 <div class="{{sel.validCls}}">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #F0B43C; margin-bottom: 6px">VALID DROPS</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #F0B43C; margin-bottom: 0">VALID DROPS</div><template data-if="sel.hasTbd"><span style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #8C9298"><span style="color: #F0B43C">gold</span> = value TBD</span></template></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px">
 <template data-for="sel.valid" data-as="v">
-<div title="{{v.full}}" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #15181B; border: 1px solid #24282C; border-radius: 6px; padding: 7px 10px; font-size: 13px"><span style="display: flex; align-items: center; min-width: 0"><span class="vi-name">{{v.item}}</span><template data-if="v.set"><span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #8C9298; border: 1px solid #3A3F44; border-radius: 4px; padding: 0 5px">SET</span></template><template data-if="v.cap"><span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #8C9298; border: 1px solid #3A3F44; border-radius: 4px; padding: 0 5px">CAP</span></template><template data-if="v.pet"><span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #8C9298; border: 1px solid #3A3F44; border-radius: 4px; padding: 0 5px">PET</span></template><template data-if="v.tbd"><span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #F0B43C; border: 1px solid #3A3F44; border-radius: 4px; padding: 0 5px">TBD</span></template></span><span style="font-family: 'JetBrains Mono', monospace; white-space: nowrap">{{v.val}}</span></div>
+<div title="{{v.full}}" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #15181B; border: 1px solid #24282C; border-radius: 6px; padding: 7px 10px; font-size: 13px"><span style="display: flex; align-items: center; min-width: 0"><span class="vi-name">{{v.item}}</span><template data-if="v.set"><span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #8C9298; border: 1px solid #3A3F44; border-radius: 4px; padding: 0 5px">SET</span></template><template data-if="v.cap"><span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #8C9298; border: 1px solid #3A3F44; border-radius: 4px; padding: 0 5px">CAP</span></template><template data-if="v.pet"><span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #8C9298; border: 1px solid #3A3F44; border-radius: 4px; padding: 0 5px">PET</span></template></span><span title="{{v.valTitle}}" style="font-family: 'JetBrains Mono', monospace; white-space: nowrap; {{v.valStyle}}">{{v.val}}</span></div>
 </template>
 </div>
 <template data-if="sel.noValid"><div style="padding: 8px 0; color: #8C9298">No valid drops listed yet.</div></template>
@@ -712,7 +715,7 @@ class Component extends DCLogic {
         style: 'cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:28px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid ' + (on ? '#F0B43C99' : '#24282C') + ';' + (on ? 'background:#F0B43C1F;color:#F0B43C' : 'background:transparent;color:#B9BEC2'),
         pick: () => this.setState({ zoneOpen: k === 'all' ? null : (st.zoneOpen === k ? null : k), side: 'bosses' }) };
     });
-    let sel = { validCls: 'sd-valid', locked: false, valid: [], noValid: false, hvt: false, name: '', zone: '', status: '', color: '#8E9A93', rows: [], drops: [], empty: false };
+    let sel = { hasTbd: false, validCls: 'sd-valid', locked: false, valid: [], noValid: false, hvt: false, name: '', zone: '', status: '', color: '#8E9A93', rows: [], drops: [], empty: false };
     if (st.picked !== null) {
       const b = D.bosses[st.picked];
       const mx = Math.max(1, ...b.totals);
@@ -721,11 +724,12 @@ class Component extends DCLogic {
       const best = order.find(i => i !== b.h);
       sel = {
         name: b.name, zone: b.zone, hvt: b.big, locked: b.lk,
-        valid: (D.items[b.name] || []).map(([item, v, set, kind]) => ({ item: SHORTI(item), full: item, set: false, tbd: kind === 'S' || kind === 'P', pet: kind === 'PET', cap: v > D.cap, val: fmt(Math.min(v, D.cap)) })),
+        valid: (D.items[b.name] || []).map(([item, v, set, kind]) => ({ item: SHORTI(item), full: item, set: false, tbd: kind === 'S' || kind === 'P', valStyle: (kind === 'S' || kind === 'P') ? 'color:#F0B43C!important' : '', valTitle: (kind === 'S' || kind === 'P') ? 'Value TBD' : '', pet: kind === 'PET', cap: v > D.cap, val: fmt(Math.min(v, D.cap)) })),
+        hasTbd: (D.items[b.name] || []).some(r => r[3] === 'S' || r[3] === 'P'),
         noValid: !(D.items[b.name] || []).length, validCls: 'sd-valid' + ((D.items[b.name] || []).length >= 12 ? ' sd-two' : ''),
         color: BO && !b.lk ? '#4A5056' : (b.h >= 0 ? T[b.h].color : '#8E9A93'), spec: SID(b),
         status: BO ? (b.lk ? 'Locked by ' + T[b.h].name : 'Signal lost') : (b.h < 0 ? 'Uncontrolled' : 'Contained by ' + T[b.h].name),
-        rows: order.map(i => ({ name: T[i].name, color: T[i].color, val: b.totals[i] ? fmt(b.totals[i]) : '—',
+        rows: (order.some(i => b.totals[i] > 0) ? order.filter(i => b.totals[i] > 0) : order).map(i => ({ name: T[i].name, color: T[i].color, val: b.totals[i] ? fmt(b.totals[i]) : '—',
           bar: 'height:10px;border-radius:3px;background:' + T[i].color + ';width:' + Math.round(b.totals[i] / mx * 100) + '%' })),
         drops: b.drops.map(d => ({ team: T[d.team].name, color: T[d.team].color, item: SHORTI(d.item), full: d.item, val: d.v ? fmt(d.v) : 'pet' })),
         empty: b.drops.length === 0
