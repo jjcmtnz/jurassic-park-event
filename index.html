@@ -124,6 +124,9 @@ button{font:inherit}
 <template data-for="filters" data-as="f">
 <button class="hv-chip" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}"><span style="{{f.dot}}"></span>{{f.label}}</button>
 </template>
+<span aria-hidden="true" style="width: 1px; align-self: stretch; background: #2B2F33; margin: 4px 6px"></span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298; margin-right: 2px">ZONE</span>
+<template data-for="zoneChips" data-as="zc"><button class="hv-chip" onClick="{{zc.pick}}" aria-pressed="{{zc.on}}" aria-label="{{zc.aria}}" style="{{zc.style}}">{{zc.label}}</button></template></span>
 </div>
 <div style="background: #141618; border: 1px solid #2B2F33; border-radius: 14px; padding: 10px 14px 14px; box-shadow: inset 0 0 0 1px #00000080, 0 10px 30px #00000066">
 <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 9px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298">
@@ -444,6 +447,12 @@ class Component extends DCLogic {
         (st.filter === k ? 'background:#F0B43C;color:#0D0F10' : 'background:#121416;color:#E6E8EA'),
       pick: () => this.setState({ filter: st.filter === k && k !== 'all' ? 'all' : k })
     }));
+    const zoneChips = [['all', 'All']].concat(D.zones.map(z => z.num).sort((a, c) => a - c).map(n => [n, String(n)])).map(([k, label]) => {
+      const on = k === 'all' ? st.zoneOpen === null : st.zoneOpen === k;
+      return { label, on: on ? 'true' : 'false', aria: k === 'all' ? 'All zones' : 'Zone ' + k,
+        style: 'cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:36px;padding:8px 11px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid ' + (on ? '#F0B43C' : '#2B2F33') + ';' + (on ? 'background:#F0B43C;color:#0D0F10' : 'background:#121416;color:#E6E8EA'),
+        pick: () => this.setState({ zoneOpen: k === 'all' ? null : (st.zoneOpen === k ? null : k), side: 'bosses' }) };
+    });
     let sel = { locked: false, valid: [], noValid: false, hvt: false, name: '', zone: '', status: '', color: '#8E9A93', rows: [], drops: [], note: '', empty: false };
     if (st.picked !== null) {
       const b = D.bosses[st.picked];
@@ -467,7 +476,7 @@ class Component extends DCLogic {
         note, empty: b.drops.length === 0
       };
     }
-    return { teamLegend: T.map(t => ({ name: t.name, dot: 'width:9px;height:9px;border-radius:50%;background:' + t.color })), ...sideVals, pinLabels,
+    return { zoneChips, teamLegend: T.map(t => ({ name: t.name, dot: 'width:9px;height:9px;border-radius:50%;background:' + t.color })), ...sideVals, pinLabels,
       mapRef: this.mapRef || (this.mapRef = (el) => { if (!el) return; this.mapEl = el; const w = Math.round(el.offsetWidth); if (w && Math.abs(w - (this.state.mapW || 0)) > 4) this.setState({ mapW: w }); }),
       toggleNames: () => this.setState({ allNames: !st.allNames }), namesOn: st.allNames ? 'true' : 'false',
       namesTrack: 'position:relative;width:30px;height:17px;border-radius:999px;transition:background .15s;background:' + (st.allNames ? '#F0B43CCC' : '#F6F0DE26'),
