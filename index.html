@@ -279,7 +279,15 @@ button{font:inherit}
 </div>
 </template>
 <template data-if="notOpen">
-<div style="position: sticky; top: -16px; z-index: 3; margin: -16px 0 0; padding: 16px 0 10px; background: #0F1113; border-bottom: 1px solid #202326; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 4px; padding-bottom: 0"><button class="hv-tab" onClick="{{tabB}}" aria-pressed="{{tabBOn}}" style="{{tabBStyle}}">SPECIMENS</button><button class="hv-tab" onClick="{{tabR}}" aria-pressed="{{tabROn}}" style="{{tabRStyle}}">RULES</button></div><template data-if="notRules"><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; padding: 2px 2px 0"><template data-for="teamLegend" data-as="t"><span style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: #C3C8CC; white-space: nowrap"><span style="{{t.dot}}"></span>{{t.name}}</span></template></div></template></div>
+<div style="position: sticky; top: -16px; z-index: 3; margin: -16px 0 0; padding: 16px 0 10px; background: #0F1113; border-bottom: 1px solid #202326; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 4px; padding-bottom: 0"><button class="hv-tab" onClick="{{tabB}}" aria-pressed="{{tabBOn}}" style="{{tabBStyle}}">SPECIMENS</button><button class="hv-tab" onClick="{{tabI}}" aria-pressed="{{tabIOn}}" style="{{tabIStyle}}">ITEMS</button><button class="hv-tab" onClick="{{tabR}}" aria-pressed="{{tabROn}}" style="{{tabRStyle}}">RULES</button></div><template data-if="showBosses"><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; padding: 2px 2px 0"><template data-for="teamLegend" data-as="t"><span style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: #C3C8CC; white-space: nowrap"><span style="{{t.dot}}"></span>{{t.name}}</span></template></div></template></div>
+<template data-if="showItems">
+<div style="display: flex; flex-direction: column">
+<div class="sp-search" style="position: sticky; top: 0; z-index: 2; background: #0F1113; padding: 2px 0 10px; display: flex; align-items: center; gap: 6px"><div style="position: relative; flex: 1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A7076" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" value="{{iq}}" onInput="{{onISearch}}" placeholder="Search items" aria-label="Search items" spellcheck="false" autocomplete="off" style="width: 100%; box-sizing: border-box; background: #15181B; border: 1px solid #2B2F33; border-radius: 7px; padding: 7px 28px 7px 30px; color: #E6E8EA; font: inherit; font-size: 13px; outline: none"><template data-if="hasIQ"><button class="hv-cell" onClick="{{clearIQ}}" aria-label="Clear search" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #8C9298; cursor: pointer; font-size: 15px; line-height: 1; padding: 4px 6px">×</button></template></div></div>
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #8C9298; padding: 0 2px 6px; border-bottom: 1px solid #202326"><span>ITEM</span><span>VALUE</span></div>
+<template data-if="noItem"><div style="padding: 10px 2px; color: #8C9298; font-size: 13px">No items match that search.</div></template>
+<template data-for="itemList" data-as="it"><div title="{{it.title}}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 2px; border-bottom: 1px solid #1A1D20; font-size: 13px"><span style="display: flex; align-items: center; gap: 6px; min-width: 0"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.name}}</span><template data-if="it.pet"><span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; border: 1px solid #3A3F44; color: #A9AFB4; border-radius: 3px; padding: 0 4px; line-height: 1.5">PET</span></template><template data-if="it.cap"><span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; border: 1px solid #3A3F44; color: #A9AFB4; border-radius: 3px; padding: 0 4px; line-height: 1.5">CAP</span></template><template data-if="it.tbd"><span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; border: 1px solid #3A3F44; color: #A9AFB4; border-radius: 3px; padding: 0 4px; line-height: 1.5; color: #E8B04A; border-color: #E8B04A66">TBD</span></template></span><span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E6E8EA">{{it.val}}</span></div></template>
+</div>
+</template>
 <template data-if="showRules">
 <div style="padding: 12px 2px 8px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #F0B43C; margin-bottom: 6px">JURASSIC PARK: LOCKDOWN</div>
@@ -407,7 +415,7 @@ class DCLogic { constructor(p){ this.props=p||{}; this.state={}; } setState(o){ 
 
 
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { picked: null, filter: 'all', zoneOpen: null, side: 'bosses', hov: null, hovZone: null, allNames: false, mapW: 0, stand: null, bo: null, scene: 'mid', refOpen: false, win: false, q: '' }; }
+  constructor(p) { super(p); this.state = { picked: null, filter: 'all', zoneOpen: null, side: 'bosses', hov: null, hovZone: null, allNames: false, mapW: 0, stand: null, bo: null, scene: 'mid', refOpen: false, win: false, q: '', iq: '' }; }
   componentDidMount() { this.onResize = () => { if (this.mapEl) { const w = Math.round(this.mapEl.offsetWidth); if (Math.abs(w - (this.state.mapW || 0)) > 4) this.setState({ mapW: w }); } }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
   renderVals() {
@@ -473,6 +481,15 @@ class Component extends DCLogic {
     const zoneByNum = {}; D.zones.forEach(z => { zoneByNum[z.num] = z; });
     const NORM = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); const QQ = NORM(st.q);
     const qmatch = (b) => !QQ || NORM(b.name).includes(QQ) || NORM(b.short).includes(QQ) || NORM(SID(b)).includes(QQ);
+    const itemMap = {};
+    Object.entries(D.items || {}).forEach(([boss, list]) => (list || []).forEach(([item, v, set, kind]) => {
+      const key = item.toLowerCase(); const e = itemMap[key] || (itemMap[key] = { name: item, v: 0, kind, src: [] });
+      e.v = Math.max(e.v, v); if (!e.src.includes(boss)) e.src.push(boss);
+    }));
+    const IQ = NORM(st.iq);
+    const itemList = Object.values(itemMap).filter(e => !IQ || NORM(e.name).includes(IQ)).sort((a, c) => a.name.localeCompare(c.name)).map(e => ({
+      name: e.name, val: fmt(Math.min(e.v, D.cap)), title: e.name + ' — ' + e.src.join(', '),
+      cap: e.v > D.cap, tbd: e.kind === 'S' || e.kind === 'P', pet: e.kind === 'PET' }));
     const bossList = D.zones.map(z => z.num).filter(n => st.side !== 'bosses' || st.zoneOpen === null || n === st.zoneOpen).sort((a, c) => a - c).map(n => ({ num: n,
       ctl: zoneByNum[n].ctl >= 0 ? '⚡ ' + T[zoneByNum[n].ctl].name.toUpperCase() : (zoneByNum[n].counts.some(v => v > 0) ? '⚠ TIED' : '⚠ FENCE DOWN'),
       meter: (() => { const z = zoneByNum[n]; const segs = []; z.counts.map((c, i) => ({ c, i })).sort((a, b) => b.c - a.c).forEach(({ c, i }) => { for (let k = 0; k < c; k++) segs.push(T[i].color); }); const tot = D.bosses.filter(b => b.zone === n).length; while (segs.length < tot) segs.push('#2A2E32'); return segs.map(c => ({ style: 'flex:1;height:5px;background:' + c })); })(),
@@ -482,7 +499,7 @@ class Component extends DCLogic {
         color: b.h >= 0 ? T[b.h].color : '#8C9298',
         dot: 'flex:none;width:9px;height:9px;border-radius:50%;background:' + (b.lk ? '#0A0B0C;box-shadow:0 0 0 2px ' + T[b.h].color : (b.h >= 0 ? T[b.h].color : '#8E9A93')),
         pick: () => this.setState({ picked: i }), enter: hoverOn(i), leave: hoverOff })) })).filter(g => g.rows.length);
-    const sideVals = { bossList, q: st.q, onSearch: (e) => this.setState({ q: e.target.value }), clearQ: () => this.setState({ q: '' }), hasQ: !!st.q, noMatch: !!QQ && bossList.length === 0, showZones: st.side === 'zones', showBosses: st.side === 'bosses', showRules: st.side === 'rules', notRules: st.side !== 'rules', tabR: () => this.setState({ side: 'rules' }), tabROn: st.side === 'rules' ? 'true' : 'false', tabRStyle: tabStyle(st.side === 'rules'),
+    const sideVals = { bossList, itemList, itemCount: Object.keys(itemMap).length, iq: st.iq, onISearch: (e) => this.setState({ iq: e.target.value }), clearIQ: () => this.setState({ iq: '' }), hasIQ: !!st.iq, noItem: !!IQ && itemList.length === 0, showItems: st.side === 'items', tabI: () => this.setState({ side: 'items' }), tabIOn: st.side === 'items' ? 'true' : 'false', tabIStyle: tabStyle(st.side === 'items'), q: st.q, onSearch: (e) => this.setState({ q: e.target.value }), clearQ: () => this.setState({ q: '' }), hasQ: !!st.q, noMatch: !!QQ && bossList.length === 0, showZones: st.side === 'zones', showBosses: st.side === 'bosses', showRules: st.side === 'rules', notRules: st.side !== 'rules', tabR: () => this.setState({ side: 'rules' }), tabROn: st.side === 'rules' ? 'true' : 'false', tabRStyle: tabStyle(st.side === 'rules'),
       tabZ: () => this.setState({ side: 'zones' }), tabB: () => this.setState({ side: 'bosses' }),
       tabZOn: st.side === 'zones' ? 'true' : 'false', tabBOn: st.side === 'bosses' ? 'true' : 'false',
       tabZStyle: tabStyle(st.side === 'zones'), tabBStyle: tabStyle(st.side === 'bosses') };
