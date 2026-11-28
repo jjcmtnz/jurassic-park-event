@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jurassic Park — Boss Control</title>
+<title>Jurassic Park: Lockdown</title>
 
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
@@ -35,8 +35,8 @@ button{font:inherit}
 .ring-flip{position:absolute;inset:-3px;border-radius:50%;border:3px solid;pointer-events:none;animation:flipPulse 2.2s ease-out infinite}
 @keyframes flipPulse{0%{transform:scale(1);opacity:.9}80%{opacity:0}100%{transform:scale(1.8);opacity:0}}
 .ring-close{position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,var(--c,#F6F0DE) 0 80deg,transparent 80deg 360deg);-webkit-mask:radial-gradient(circle closest-side,transparent 82%,#000 84%);mask:radial-gradient(circle closest-side,transparent 82%,#000 84%);animation:closeSpin 7s linear infinite}
-.jp-title{font-size:clamp(20px,6vw,34px);letter-spacing:clamp(.08em,1.2vw,.2em)}
-@media (max-width:520px){.jp-rule{display:none}}
+.jp-title{font-size:clamp(17px,4.6vw,34px);letter-spacing:clamp(.06em,1vw,.2em)}
+@media (max-width:520px){.jp-rule{display:none}.jp-head{grid-template-columns:0 minmax(0,1fr) 34px!important;gap:8px!important}.jp-music{width:34px!important;height:34px!important}.jp-title{font-size:16px!important;letter-spacing:.08em!important}.jp-sub span{font-size:9px!important;letter-spacing:.18em!important}}
 .st-grid{display:grid;grid-template-columns:64px minmax(0,1fr) 96px 96px 140px 84px;align-items:center;column-gap:8px}
 .st-sub{display:none}
 @media (max-width:720px){.st-grid{grid-template-columns:40px minmax(0,1fr) auto}.st-stat{display:none!important}.st-sub{display:flex}.st-panel{padding-left:14px!important}}
@@ -103,15 +103,18 @@ button{font:inherit}
 
 <div style="max-width: 1400px; margin: 0 auto; padding: 22px 24px 56px; display: flex; flex-direction: column; gap: 20px">
 
-<header style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #2B2F33">
+<header class="jp-head" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #2B2F33">
 <span aria-hidden="true"></span>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
 <div style="display: flex; align-items: center; justify-content: center; gap: 14px">
 <span class="jp-rule" style="width: 34px; height: 1px; background: #F0B43C"></span>
-<span class="jp-title {{titleClass}}" style="font-family: 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif; font-weight: 700; white-space: nowrap; color: #ECEEF0; line-height: 1">JURASSIC PARK</span>
+<span class="jp-title {{titleClass}}" style="font-family: 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif; font-weight: 700; white-space: nowrap; color: #ECEEF0; line-height: 1">JURASSIC PARK<span style="color: #F0B43C">:</span> <span style="color: #F0B43C">LOCKDOWN</span></span>
 <span class="jp-rule" style="width: 34px; height: 1px; background: #F0B43C"></span>
 </div>
+<div class="jp-sub" style="display: flex; align-items: baseline; justify-content: center; gap: 12px; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; line-height: 1"><span style="font-size: 10.5px; letter-spacing: 0.24em; color: #8C9298">A TERRITORY CONTROL EVENT</span></div>
+</div>
 <div style="display: flex; align-items: center; gap: 16px">
-<button class="hv-round" aria-label="Play theme music" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3A3F44; background: #121416; color: #F0B43C; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<button class="hv-round jp-music" aria-label="Play theme music" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3A3F44; background: #121416; color: #F0B43C; cursor: pointer; display: flex; align-items: center; justify-content: center">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M16 9a4 4 0 0 1 0 6"></path><path d="M19 6a8 8 0 0 1 0 12"></path></svg>
 </button>
 </div>
