@@ -7,6 +7,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
+.sp-search input:focus{border-color:#F0B43C88!important}.sp-search input::placeholder{color:#6A7076}
 .zt{min-width:0;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:10px}
 .side-detail div[style*="grid-template-columns: 90px"] > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sd-drops table{table-layout:fixed}.sd-drops th:first-child{width:31%}.sd-drops th:last-child{width:52px}.sd-drops td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.side-detail .sd-drops td{padding:4px 3px!important}
@@ -312,6 +313,8 @@ button{font:inherit}
 </template>
 <template data-if="showBosses">
 <div style="display: flex; flex-direction: column">
+<div class="sp-search" style="position: sticky; top: 0; z-index: 2; background: #0F1113; padding: 2px 0 10px; display: flex; align-items: center; gap: 6px"><div style="position: relative; flex: 1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A7076" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" value="{{q}}" onInput="{{onSearch}}" placeholder="Search specimens" aria-label="Search specimens" spellcheck="false" autocomplete="off" style="width: 100%; box-sizing: border-box; background: #15181B; border: 1px solid #2B2F33; border-radius: 7px; padding: 7px 28px 7px 30px; color: #E6E8EA; font: inherit; font-size: 13px; outline: none"><template data-if="hasQ"><button class="hv-cell" onClick="{{clearQ}}" aria-label="Clear search" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #8C9298; cursor: pointer; font-size: 15px; line-height: 1; padding: 4px 6px">×</button></template></div></div>
+<template data-if="noMatch"><div style="padding: 10px 2px; color: #8C9298; font-size: 13px">No specimens match that search.</div></template>
 <template data-for="bossList" data-as="g">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298; padding: 10px 0 4px; border-top: 1px solid #202326; display: flex; justify-content: space-between; align-items: center"><span style="white-space: nowrap">ZONE {{g.num}}</span><span class="zt" style="{{g.ctlStyle}}">{{g.ctl}}</span></div>
 <template data-for="g.rows" data-as="b">
@@ -403,7 +406,7 @@ class DCLogic { constructor(p){ this.props=p||{}; this.state={}; } setState(o){ 
 
 
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { picked: null, filter: 'all', zoneOpen: null, side: 'bosses', hov: null, hovZone: null, allNames: false, mapW: 0, stand: null, bo: null, scene: 'mid', refOpen: false, win: false }; }
+  constructor(p) { super(p); this.state = { picked: null, filter: 'all', zoneOpen: null, side: 'bosses', hov: null, hovZone: null, allNames: false, mapW: 0, stand: null, bo: null, scene: 'mid', refOpen: false, win: false, q: '' }; }
   componentDidMount() { this.onResize = () => { if (this.mapEl) { const w = Math.round(this.mapEl.offsetWidth); if (Math.abs(w - (this.state.mapW || 0)) > 4) this.setState({ mapW: w }); } }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
   renderVals() {
@@ -467,15 +470,17 @@ class Component extends DCLogic {
     const tabStyle = (on) => "flex:1 1 auto;min-width:0;white-space:nowrap;padding:7px 6px;border-radius:5px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.12em;border:1px solid " + (on ? '#3A3F44' : 'transparent') + ';background:' + (on ? '#1B1E21' : 'transparent') + ';color:' + (on ? '#F2F3F4' : '#8C9298');
     const fmatch = (b) => st.filter === 'all' || (st.filter === 'unc' && b.h < 0) || (st.filter === 'lock' && b.lk) || String(b.h) === st.filter;
     const zoneByNum = {}; D.zones.forEach(z => { zoneByNum[z.num] = z; });
+    const NORM = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); const QQ = NORM(st.q);
+    const qmatch = (b) => !QQ || NORM(b.name).includes(QQ) || NORM(b.short).includes(QQ) || NORM(SID(b)).includes(QQ);
     const bossList = D.zones.map(z => z.num).filter(n => st.side !== 'bosses' || st.zoneOpen === null || n === st.zoneOpen).sort((a, c) => a - c).map(n => ({ num: n,
       ctl: zoneByNum[n].ctl >= 0 ? '⚡ ' + T[zoneByNum[n].ctl].name.toUpperCase() : (zoneByNum[n].counts.some(v => v > 0) ? '⚠ FENCE DOWN · TIED' : '⚠ FENCE DOWN'),
       ctlStyle: 'font-family:\'JetBrains Mono\',monospace;font-size:9.5px;font-weight:600;letter-spacing:.14em;white-space:nowrap;padding:2px 7px;border-radius:4px;' + (zoneByNum[n].ctl >= 0 ? 'color:' + T[zoneByNum[n].ctl].color + ';background:' + T[zoneByNum[n].ctl].color + '1A;border:1px solid ' + T[zoneByNum[n].ctl].color + '55' : 'color:#D7DCE0;background:#D7DCE014;border:1px solid #D7DCE044'),
-      rows: D.bosses.map((b, i) => ({ b, i })).filter(o => o.b.zone === n && fmatch(o.b)).sort((p, q) => SPEC.get(p.b.name) - SPEC.get(q.b.name)).map(({ b, i }) => ({
+      rows: D.bosses.map((b, i) => ({ b, i })).filter(o => o.b.zone === n && fmatch(o.b) && qmatch(o.b)).sort((p, q) => SPEC.get(p.b.name) - SPEC.get(q.b.name)).map(({ b, i }) => ({
         spec: SID(b), name: b.name, hvt: b.big, locked: b.lk, unlocked: !b.lk, lockBadge: b.lk ? 'flex:none;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:' + T[b.h].color : '', holder: b.h >= 0 ? T[b.h].name : 'Uncontrolled', gp: b.h >= 0 ? fmt(b.totals[b.h]) : '—',
         color: b.h >= 0 ? T[b.h].color : '#8C9298',
         dot: 'flex:none;width:9px;height:9px;border-radius:50%;background:' + (b.lk ? '#0A0B0C;box-shadow:0 0 0 2px ' + T[b.h].color : (b.h >= 0 ? T[b.h].color : '#8E9A93')),
         pick: () => this.setState({ picked: i }), enter: hoverOn(i), leave: hoverOff })) })).filter(g => g.rows.length);
-    const sideVals = { bossList, showZones: st.side === 'zones', showBosses: st.side === 'bosses', showRules: st.side === 'rules', notRules: st.side !== 'rules', tabR: () => this.setState({ side: 'rules' }), tabROn: st.side === 'rules' ? 'true' : 'false', tabRStyle: tabStyle(st.side === 'rules'),
+    const sideVals = { bossList, q: st.q, onSearch: (e) => this.setState({ q: e.target.value }), clearQ: () => this.setState({ q: '' }), hasQ: !!st.q, noMatch: !!QQ && bossList.length === 0, showZones: st.side === 'zones', showBosses: st.side === 'bosses', showRules: st.side === 'rules', notRules: st.side !== 'rules', tabR: () => this.setState({ side: 'rules' }), tabROn: st.side === 'rules' ? 'true' : 'false', tabRStyle: tabStyle(st.side === 'rules'),
       tabZ: () => this.setState({ side: 'zones' }), tabB: () => this.setState({ side: 'bosses' }),
       tabZOn: st.side === 'zones' ? 'true' : 'false', tabBOn: st.side === 'bosses' ? 'true' : 'false',
       tabZStyle: tabStyle(st.side === 'zones'), tabBStyle: tabStyle(st.side === 'bosses') };
@@ -741,6 +746,7 @@ class Component extends DCLogic {
   }
   window.scheduleRender=()=>{ if(!pending){ pending=true; requestAnimationFrame(doRender); } };
   root.addEventListener('click',e=>{ const el=e.target.closest('[data-onclick]'); if(el&&root.contains(el)){ const f=H[el.getAttribute('data-onclick')]; if(f) f(e); } });
+  root.addEventListener('input',e=>{ const el=e.target.closest('[data-oninput]'); if(el&&root.contains(el)){ const f=H[el.getAttribute('data-oninput')]; if(f) f(e); } });
   root.addEventListener('mouseover',e=>{ const el=e.target.closest('[data-onmouseenter]'); if(el&&!el.contains(e.relatedTarget)){ const f=H[el.getAttribute('data-onmouseenter')]; if(f) f(e); } });
   root.addEventListener('mouseout',e=>{ const el=e.target.closest('[data-onmouseleave]'); if(el&&!el.contains(e.relatedTarget)){ const f=H[el.getAttribute('data-onmouseleave')]; if(f) f(e); } });
   doRender();
