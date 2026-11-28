@@ -116,7 +116,11 @@ button{font:inherit}
 @keyframes boGlow{0%,100%{box-shadow:0 0 0 0 #FF4D3D00}50%{box-shadow:0 0 18px 0 #FF4D3D44}}
 .hv-round{transition:background .15s ease,border-color .15s ease}
 .hv-round:hover{background:#1C2024!important;border-color:#F0B43C!important}
-@media (max-width:1180px){.jp-head{grid-template-columns:1fr!important;justify-items:center;gap:12px!important}.jp-head > :first-child{display:none}.jp-navwrap{justify-content:center!important}}
+@media (max-width:1180px){.jp-head{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}.jp-navwrap{flex-direction:column;align-items:flex-end!important;gap:6px!important;justify-self:end}.jp-nav{height:30px!important;padding:0 12px!important;font-size:9.5px!important;min-width:74px}.jp-music{width:34px!important;height:34px!important}}
+@media (max-width:520px){.jp-head{grid-template-columns:0 minmax(0,1fr) auto!important;gap:8px!important}.jp-nav{height:26px!important;padding:0 8px!important;font-size:8.5px!important;min-width:60px}.jp-music{width:28px!important;height:28px!important}}
+@media (max-width:860px) and (min-width:521px){.jp-title{font-size:24px!important;letter-spacing:.12em!important}.jp-rule{width:18px!important}}
+@media (max-width:660px) and (min-width:521px){.jp-rule{display:none!important}.jp-title{font-size:19px!important;letter-spacing:.08em!important}}
+@media (max-width:380px){.jp-title{font-size:13.5px!important;letter-spacing:.06em!important}}
 </style>
 
 </head>
