@@ -7,6 +7,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
+@media (max-width:620px){.mh-long{display:none}}
 @media (max-width:520px){.map-head{font-size:9px!important;letter-spacing:.08em!important}}
 .rl{position:relative;padding-left:14px}.rl::before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;border-radius:50%;background:#6E757B}
 body{margin:0;background:#0A0B0C}
@@ -157,7 +158,7 @@ button{font:inherit}
 </template>
 <div style="background: #141618; border: 1px solid {{panelBorder}}; border-radius: 14px; padding: 10px 14px 14px; box-shadow: inset 0 0 0 1px #00000080, 0 10px 30px #00000066{{panelGlow}}">
 <div class="map-head" style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 9px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298; white-space: nowrap; gap: 10px">
-<span style="display: flex; align-items: center; gap: 14px"><template data-if="notBo"><span style="display: flex; align-items: center; gap: 6px; color: #FF5A47"><span class="jp-dot" style="width: 6px; height: 6px; background: #FF5A47; box-shadow: 0 0 6px #FF5A47"></span>EMERGENCY POWER</span></template><template data-if="bo"><span style="display: flex; align-items: center; gap: 6px; color: #FF6B5B"><span class="bo-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #FF4D3D; flex: none"></span>OFFLINE</span></template></span>
+<span style="display: flex; align-items: center; gap: 14px"><template data-if="notBo"><span style="display: flex; align-items: center; gap: 6px; color: #FF5A47"><span class="jp-dot" style="width: 6px; height: 6px; background: #FF5A47; box-shadow: 0 0 6px #FF5A47"></span>POWER FAILURE<span class="mh-long"> · DINOSAURS UNCONTAINED</span></span></template><template data-if="bo"><span style="display: flex; align-items: center; gap: 6px; color: #FF6B5B"><span class="bo-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #FF4D3D; flex: none"></span>OFFLINE</span></template></span>
 <template data-if="fenceDown"><span style="color: #D7DCE0">⚠ {{fenceDownText}}</span></template>
 
 </div>
@@ -175,7 +176,7 @@ button{font:inherit}
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, #00000070 100%), repeating-linear-gradient(0deg, #FFFFFF06 0 1px, transparent 1px 3px)"></div>
 <template data-if="mapBig"><template data-for="gridTicks" data-as="g"><span aria-hidden="true" style="{{g.style}}">{{g.t}}</span></template></template>
 <template data-if="notBoBig">
-<div aria-hidden="true" style="position: absolute; right: 3%; bottom: 3.5%; z-index: 3; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #B5705F">CAM 01–69 · BACKUP POWER</div>
+<div aria-hidden="true" style="position: absolute; right: 3%; bottom: 3.5%; z-index: 3; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #B5705F">CAM 01–69</div>
 </template>
 <template data-if="bo">
 <div class="bo-overlay" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, #00000033 40%, #000000B3 100%), repeating-linear-gradient(0deg, #FFFFFF0A 0 1px, transparent 1px 3px), #05080AB0"></div>
