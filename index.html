@@ -37,7 +37,7 @@ button{font:inherit}
 .ring-close{position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,var(--c,#F6F0DE) 0 80deg,transparent 80deg 360deg);-webkit-mask:radial-gradient(circle closest-side,transparent 82%,#000 84%);mask:radial-gradient(circle closest-side,transparent 82%,#000 84%);animation:closeSpin 7s linear infinite}
 .jp-title{font-size:clamp(17px,4.6vw,34px);letter-spacing:clamp(.06em,1vw,.2em)}
 @media (max-width:520px){.jp-rule{display:none}.jp-head{grid-template-columns:0 minmax(0,1fr) 34px!important;gap:8px!important}.jp-music{width:34px!important;height:34px!important}.jp-title{font-size:16px!important;letter-spacing:.08em!important}.jp-sub span{font-size:9px!important;letter-spacing:.18em!important}}
-.st-grid{display:grid;grid-template-columns:64px minmax(0,1fr) 96px 96px 140px 84px;align-items:center;column-gap:8px}
+.st-grid{display:grid;grid-template-columns:64px minmax(0,1fr) 104px 104px 128px 96px 76px;align-items:center;column-gap:8px}
 .st-sub{display:none}
 @media (max-width:720px){.st-grid{grid-template-columns:40px minmax(0,1fr) auto}.st-stat{display:none!important}.st-sub{display:flex}.st-panel{padding-left:14px!important}}
 .zwrap{position:absolute;inset:0;pointer-events:none;transform-origin:0 0;transition:transform .35s ease}.zwrap .hv-pin,.zwrap .hv-label,.zwrap .hv-zone{pointer-events:auto}
@@ -66,7 +66,7 @@ button{font:inherit}
 .side-detail{flex:1 1 auto;min-height:0;overflow:hidden}
 .side-detail > *{flex:none}
 .sd-valid{display:flex;flex-direction:column;min-height:0;flex:0 1 auto!important}
-.sd-valid > div[style*="minmax(220px"]{max-height:136px;overflow-y:auto;padding-right:4px}
+.sd-valid > div[style*="minmax(220px"]{max-height:196px;overflow-y:auto;padding-right:4px}
 .sd-drops{flex:1 1 0!important;min-height:70px;overflow-y:auto;padding-right:4px}
 .sd-drops > div:first-child{position:sticky;top:0;background:#0F1113;z-index:1;padding-bottom:4px;margin-bottom:0!important}
 .sd-drops thead th{position:sticky;top:18px;background:#0F1113;z-index:1}
@@ -142,6 +142,17 @@ button{font:inherit}
 <span style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298; margin-right: 2px">ZONES</span>
 <template data-for="zoneChips" data-as="zc"><button class="hv-chip" onClick="{{zc.pick}}" aria-pressed="{{zc.on}}" aria-label="{{zc.aria}}" style="{{zc.style}}">{{zc.label}}</button></template></span>
 </div>
+<template data-if="showWin">
+<div role="status" style="{{win.style}}">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.3em; color: #5BD18A">● PARK SECURED · POWER RESTORED</div>
+<div style="font-family: 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif; font-size: clamp(26px, 5vw, 44px); font-weight: 700; letter-spacing: 0.06em; margin: 8px 0 4px; color: {{win.color}}">{{win.title}}</div>
+<div style="font-size: 17px; font-weight: 600; color: #E6E8EA">{{win.line}}</div>
+<div style="font-size: 13px; color: #A9AFB4; margin-top: 4px">{{win.sub}}</div>
+<div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 36px; margin-top: 16px; font-size: 13px; color: #C3C8CC">
+<span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8C9298; display: block; margin-bottom: 3px">BIGGEST DROP</span><b>{{win.drop}}</b> · {{win.dropSub}}</span>
+</div>
+</div>
+</template>
 <div style="background: #141618; border: 1px solid {{panelBorder}}; border-radius: 14px; padding: 10px 14px 14px; box-shadow: inset 0 0 0 1px #00000080, 0 10px 30px #00000066{{panelGlow}}">
 <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 9px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298">
 <span style="display: flex; align-items: center; gap: 14px"><template data-if="notBo"><span style="display: flex; align-items: center; gap: 6px; color: #5BD18A"><span class="jp-dot" style="width: 6px; height: 6px"></span>ONLINE</span></template><template data-if="bo"><span style="display: flex; align-items: center; gap: 6px; color: #FF6B5B"><span class="bo-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #FF4D3D; flex: none"></span>OFFLINE</span></template></span>
@@ -315,7 +326,7 @@ button{font:inherit}
 <template data-if="notBo">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div class="st-grid" style="padding: 4px 16px 2px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #6A7076">
-<span>PLACE</span><span>TEAM</span><span class="st-stat" style="text-align: right">BOSSES</span><span class="st-stat" style="text-align: right">ZONES</span><span class="st-stat" style="text-align: right">LOCKS</span><span style="text-align: right">POINTS</span>
+<span>PLACE</span><span>TEAM</span><span class="st-stat" style="text-align: right; line-height: 1.35">SPECIMENS<br>CONTAINED</span><span class="st-stat" style="text-align: right; line-height: 1.35">ZONES<br>CONTROLLED</span><span class="st-stat" style="text-align: right; line-height: 1.35">LOCKED<br>SPECIMENS</span><span class="st-stat" style="text-align: right; line-height: 1.35">TOTAL<br>GP</span><span style="text-align: right">POINTS</span>
 </div>
 <template data-for="standings" data-as="s">
 <div style="{{s.cardStyle}}">
@@ -323,11 +334,12 @@ button{font:inherit}
 <span style="{{s.placeStyle}}">{{s.place}}</span>
 <span style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
 <span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #F2F3F4"><span style="flex: none; width: 11px; height: 11px; border-radius: 50%; background: {{s.color}}; box-shadow: 0 0 8px {{s.color}}88"></span>{{s.name}}</span>
-<span class="st-sub" style="align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #A9AFB4"><button class="hv-cell" onClick="{{s.openB}}" aria-pressed="{{s.onB}}" style="background: none; border: 0; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; font-size: 12px; color: #C3C8CC"><b style="color: #E6E8EA">{{s.held}}</b> bosses</button><button class="hv-cell" onClick="{{s.openZ}}" aria-pressed="{{s.onZ}}" style="background: none; border: 0; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; font-size: 12px; color: #C3C8CC"><b style="color: #E6E8EA">{{s.zones}}</b> zones</button><button class="hv-cell" onClick="{{s.openL}}" aria-pressed="{{s.onL}}" style="background: none; border: 0; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; display: flex; align-items: center; gap: 3px"><template data-for="s.locks" data-as="k"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="{{k.svg}}"><rect x="5" y="11" width="14" height="10" rx="2" style="{{k.body}}"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></template></button></span>
+<span class="st-sub" style="align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #A9AFB4"><button class="hv-cell" onClick="{{s.openB}}" aria-pressed="{{s.onB}}" style="background: none; border: 0; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; font-size: 12px; color: #C3C8CC"><b style="color: #E6E8EA">{{s.held}}</b> contained</button><button class="hv-cell" onClick="{{s.openZ}}" aria-pressed="{{s.onZ}}" style="background: none; border: 0; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; font-size: 12px; color: #C3C8CC"><b style="color: #E6E8EA">{{s.zones}}</b> zones</button><button class="hv-cell" onClick="{{s.openL}}" aria-pressed="{{s.onL}}" style="background: none; border: 0; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; display: flex; align-items: center; gap: 3px"><template data-for="s.locks" data-as="k"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="{{k.svg}}"><rect x="5" y="11" width="14" height="10" rx="2" style="{{k.body}}"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></template></button><span style="font-family: 'IBM Plex Mono', monospace; color: #C3C8CC">{{s.gp}} GP</span></span>
 </span>
 <span class="st-stat" style="text-align: right"><button class="hv-cell" onClick="{{s.openB}}" aria-pressed="{{s.onB}}" style="background: none; border: 0; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; font-size: 16px; color: #C3C8CC">{{s.held}}</button></span>
 <span class="st-stat" style="text-align: right"><button class="hv-cell" onClick="{{s.openZ}}" aria-pressed="{{s.onZ}}" style="background: none; border: 0; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; font-size: 16px; color: #C3C8CC">{{s.zones}}</button></span>
 <button class="hv-cell st-stat" onClick="{{s.openL}}" aria-pressed="{{s.onL}}" style="background: none; border: 0; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-left: auto"><template data-for="s.locks" data-as="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="{{k.svg}}"><rect x="5" y="11" width="14" height="10" rx="2" style="{{k.body}}"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></template><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8C9298; margin-left: 6px">{{s.lockText}}</span></button>
+<span class="st-stat" style="text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #A9AFB4">{{s.gp}}</span>
 <span style="font-family: 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif; font-size: 22px; font-weight: 700; text-align: right; color: #F2F3F4; line-height: 1">{{s.pts}}</span>
 </div>
 <template data-if="s.open">
@@ -357,6 +369,8 @@ button{font:inherit}
 <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; padding: 6px 10px; border: 1px solid #24282C; border-radius: 8px; background: #0F1113; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #6A7076">
 <span style="display: flex; align-items: center; gap: 6px">BOARD<template data-for="sceneBtns" data-as="sb"><button onClick="{{sb.pick}}" aria-pressed="{{sb.on}}" style="{{sb.style}}">{{sb.label}}</button></template></span>
 <span style="width: 1px; height: 16px; background: #24282C"></span>
+<span style="display: flex; align-items: center; gap: 6px">WINNER<template data-for="winBtns" data-as="wb"><button onClick="{{wb.pick}}" aria-pressed="{{wb.on}}" style="{{wb.style}}">{{wb.label}}</button></template></span>
+<span style="width: 1px; height: 16px; background: #24282C"></span>
 <span style="display: flex; align-items: center; gap: 6px">BLACKOUT<template data-for="boBtns" data-as="bb"><button onClick="{{bb.pick}}" aria-pressed="{{bb.on}}" style="{{bb.style}}">{{bb.label}}</button></template></span>
 </div>
 </template>
@@ -374,7 +388,7 @@ class DCLogic { constructor(p){ this.props=p||{}; this.state={}; } setState(o){ 
 
 
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { picked: null, filter: 'all', zoneOpen: null, side: 'bosses', hov: null, hovZone: null, allNames: false, mapW: 0, stand: null, bo: null, scene: 'mid', refOpen: false }; }
+  constructor(p) { super(p); this.state = { picked: null, filter: 'all', zoneOpen: null, side: 'bosses', hov: null, hovZone: null, allNames: false, mapW: 0, stand: null, bo: null, scene: 'mid', refOpen: false, win: false }; }
   componentDidMount() { this.onResize = () => { if (this.mapEl) { const w = Math.round(this.mapEl.offsetWidth); if (Math.abs(w - (this.state.mapW || 0)) > 4) this.setState({ mapW: w }); } }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
   renderVals() {
@@ -563,7 +577,7 @@ class Component extends DCLogic {
         meter: segs.map(c => ({ style: 'flex:1;height:8px;border-radius:2px;background:' + c }))
       };
     });
-    const ranked = D.standings.slice().sort((a, b) => b.pts - a.pts || b.held - a.held || b.gp - a.gp);
+    const ranked = D.standings.slice().sort((a, b) => b.pts - a.pts || b.gp - a.gp);
     const standings = ranked.map((s, i) => ({
       rank: i + 1, place: ['1ST','2ND','3RD','4TH','5TH'][i], digits: String(s.pts).padStart(2, '0').split('').map(v => ({ v })), name: T[s.team].name, color: T[s.team].color, pts: s.pts,
       ...(() => {
@@ -630,6 +644,14 @@ class Component extends DCLogic {
     const segStyle = (on) => "font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;padding:3px 8px;border-radius:5px;cursor:pointer;border:1px solid " + (on ? '#3A3F44' : 'transparent') + ';background:' + (on ? '#1B1E21' : 'transparent') + ';color:' + (on ? '#E6E8EA' : '#6A7076');
         return { bo: BO, notBo: !BO, gridTicks, zoomStyle, showToggle: MAPBIG || ZOOM, mapBig: MAPBIG, notBoBig: !BO && MAPBIG, legendIn: MAPBIG, legendOut: !MAPBIG, toggleScale: MAPBIG ? '' : 'transform:scale(.72);transform-origin:top right;', refOpen: st.refOpen, toggleRef: () => this.setState({ refOpen: !st.refOpen }),
       sceneBtns: [['start', 'START'], ['mid', 'MID'], ['end', 'END']].map(([k, label]) => ({ label, on: SC === k, style: segStyle(SC === k), pick: () => this.setState({ scene: k, picked: null, stand: null }) })),
+      winBtns: [[false, 'OFF'], [true, 'ON']].map(([v, label]) => ({ label, on: !!st.win === v, style: segStyle(!!st.win === v), pick: () => this.setState({ win: v }) })),
+      showWin: !!st.win && !BO, win: (() => { const R = D.standings.slice().sort((p, q) => q.pts - p.pts || q.gp - p.gp); const a = R[0], b = R[1]; const tie = a.pts === b.pts;
+        let big = null; D.bosses.forEach(bb => (bb.drops || []).forEach(d => { if (!big || d.v > big.v) big = { ...d, boss: bb.name }; }));
+        const c = T[a.team].color;
+        return { color: tie ? '#F2F3F4' : c, title: tie ? 'IT\'S A TIE' : T[a.team].name.toUpperCase() + ' WINS',
+          line: tie ? R.filter(x => x.pts === a.pts).map(x => T[x.team].name).join(' & ') + ' · ' + a.pts + ' points each' : a.pts + ' points', sub: tie ? '' : a.held + ' specimens contained · ' + a.zones + (a.zones === 1 ? ' zone' : ' zones') + ' secured',
+          drop: big ? big.item : '—', dropSub: big ? fmt(big.v) + ' · ' + T[big.team].name : '', second: tie ? (R[2] ? T[R[2].team].name : '—') : T[b.team].name, secondPts: tie ? (R[2] ? R[2].pts : 0) : b.pts,
+          style: 'border:1px solid ' + c + '88;border-radius:14px;padding:24px 20px;text-align:center;background:radial-gradient(ellipse at top,' + c + '2E,transparent 70%),#101315' }; })(),
       boBtns: [[false, 'OFF'], [true, 'ON']].map(([v, label]) => ({ label, on: BO === v, style: segStyle(BO === v), pick: () => this.setState({ bo: v }) })),
       statContained: D.bosses.filter(b => b.h >= 0).length, statLoose: D.bosses.filter(b => b.h < 0).length, statTagged: D.bosses.filter(b => b.lk).length,
       fenceDown: !BO && downZones.length > 0, fenceDownText: downZones.length === D.zones.length ? 'ALL FENCES DOWN' : 'FENCE DOWN · ' + (downZones.length > 1 ? 'ZONES ' : 'ZONE ') + downZones.join(', '),
