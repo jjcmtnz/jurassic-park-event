@@ -69,7 +69,7 @@ button{font:inherit}
 *::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track{background:transparent}
 *::-webkit-scrollbar-thumb{background:#2E3236;border-radius:8px;border:2px solid #0F1113}*::-webkit-scrollbar-thumb:hover{background:#F0B43C99}
 .side-scroll:has(.side-detail){overflow:hidden!important}
-.side-detail{gap:10px!important;flex:1 1 auto;min-height:0;overflow:hidden;margin-right:-16px;padding-right:16px}
+.side-detail{gap:10px!important;}.sd-valid,.sd-gp,.sd-drops{margin-top:5px}.side-detail{flex:1 1 auto;min-height:0;overflow:hidden;margin-right:-16px;padding-right:16px}
 .side-detail > *{flex:none}
 .sd-valid{display:flex;flex-direction:column;min-height:0;flex:0 1 auto!important}
 .sd-valid > div[style*="minmax(220px"]{max-height:196px;overflow-y:auto;margin-right:-14px;padding-right:14px}
@@ -271,7 +271,7 @@ button{font:inherit}
 </template>
 </tbody>
 </table>
-<template data-if="sel.empty"><div style="padding: 12px 4px; color: #8C9298">No uniques yet. The first one takes it.</div></template>
+<template data-if="sel.empty"><div style="padding: 12px 4px; color: #8C9298">No drops recorded for this specimen.</div></template>
 </div>
 </template>
 <template data-if="bo"><div style="padding: 18px; border: 1px dashed #3A1A17; border-radius: 6px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #FF6B5B">CAMERA FEED LOST · TOTALS HIDDEN</div></template>
@@ -495,7 +495,7 @@ class Component extends DCLogic {
       if (!hot) return { hot: false };
       if (BO && b.lk) return { hot: true, who: 'Locked · ' + T[b.h].name, color: T[b.h].color, gp: '', dot: 'display:none', hasLead: false, lead: '' };
       if (BO) return { hot: true, who: 'No signal', color: '#FF6B5B', gp: '', dot: 'display:none', hasLead: false, lead: '' };
-      if (b.h < 0) return { hot: true, who: 'No uniques yet', color: '#A9AFB4', gp: '', dot: 'display:none', hasLead: false, lead: '' };
+      if (b.h < 0) return { hot: true, who: 'Uncontrolled', color: '#A9AFB4', gp: '', dot: 'display:none', hasLead: false, lead: '' };
       const sorted = b.totals.map((v, k) => ({ v, k })).sort((p, q) => q.v - p.v);
       const second = sorted.find(o => o.k !== b.h);
       const lead = b.lk ? 'Locked' : (second && second.v > 0 ? 'Leads ' + T[second.k].name + ' by ' + fmt(b.totals[b.h] - second.v) : 'Only team with uniques');
