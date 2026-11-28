@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jurassic Park: Lockdown</title>
+<meta name="description" content="A team-based, territory control bingo event. Contain the most dinosaurs and take the park.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jurassic Park: Lockdown">
+<meta property="og:description" content="A team-based, territory control bingo event. Contain the most dinosaurs and take the park.">
+<meta property="og:url" content="https://jjcmtnz.github.io/jurassic-park-event/">
+<meta property="og:image" content="https://jjcmtnz.github.io/jurassic-park-event/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F0B43C">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -285,7 +296,7 @@ button{font:inherit}
 <div class="sp-search" style="position: sticky; top: 0; z-index: 2; background: #0F1113; padding: 2px 0 10px; display: flex; align-items: center; gap: 6px"><div style="position: relative; flex: 1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A7076" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" value="{{iq}}" onInput="{{onISearch}}" placeholder="Search items" aria-label="Search items" spellcheck="false" autocomplete="off" style="width: 100%; box-sizing: border-box; background: #15181B; border: 1px solid #2B2F33; border-radius: 7px; padding: 7px 28px 7px 30px; color: #E6E8EA; font: inherit; font-size: 13px; outline: none"><template data-if="hasIQ"><button class="hv-cell" onClick="{{clearIQ}}" aria-label="Clear search" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #8C9298; cursor: pointer; font-size: 15px; line-height: 1; padding: 4px 6px">×</button></template></div></div>
 <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #8C9298; padding: 0 2px 6px; border-bottom: 1px solid #202326"><span>ITEM</span><span>VALUE</span></div>
 <template data-if="noItem"><div style="padding: 10px 2px; color: #8C9298; font-size: 13px">No items match that search.</div></template>
-<template data-for="itemList" data-as="it"><div title="{{it.title}}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 2px; border-bottom: 1px solid #1A1D20; font-size: 13px"><span style="display: flex; align-items: center; gap: 6px; min-width: 0"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.name}}</span><template data-if="it.pet"><span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; border: 1px solid #3A3F44; color: #A9AFB4; border-radius: 3px; padding: 0 4px; line-height: 1.5">PET</span></template><template data-if="it.cap"><span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; border: 1px solid #3A3F44; color: #A9AFB4; border-radius: 3px; padding: 0 4px; line-height: 1.5">CAP</span></template><template data-if="it.tbd"><span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; border: 1px solid #3A3F44; color: #A9AFB4; border-radius: 3px; padding: 0 4px; line-height: 1.5; color: #E8B04A; border-color: #E8B04A66">TBD</span></template></span><span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E6E8EA">{{it.val}}</span></div></template>
+<template data-for="itemList" data-as="it"><div class="hv-line" title="{{it.title}}" onClick="{{it.pick}}" onMouseEnter="{{it.enter}}" onMouseLeave="{{it.leave}}" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 2px; border-bottom: 1px solid #1A1D20; font-size: 13px"><span style="display: flex; align-items: center; gap: 6px; min-width: 0"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.name}}</span><template data-if="it.pet"><span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; border: 1px solid #3A3F44; color: #A9AFB4; border-radius: 3px; padding: 0 4px; line-height: 1.5">PET</span></template><template data-if="it.cap"><span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; border: 1px solid #3A3F44; color: #A9AFB4; border-radius: 3px; padding: 0 4px; line-height: 1.5">CAP</span></template><template data-if="it.tbd"><span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; border: 1px solid #3A3F44; color: #A9AFB4; border-radius: 3px; padding: 0 4px; line-height: 1.5; color: #E8B04A; border-color: #E8B04A66">TBD</span></template></span><span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E6E8EA">{{it.val}}</span></div></template>
 </div>
 </template>
 <template data-if="showRules">
@@ -415,7 +426,7 @@ class DCLogic { constructor(p){ this.props=p||{}; this.state={}; } setState(o){ 
 
 
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { picked: null, filter: 'all', zoneOpen: null, side: 'bosses', hov: null, hovZone: null, allNames: false, mapW: 0, stand: null, bo: null, scene: 'mid', refOpen: false, win: false, q: '', iq: '' }; }
+  constructor(p) { super(p); this.state = { picked: null, filter: 'all', zoneOpen: null, side: 'bosses', hov: null, hovZone: null, allNames: false, mapW: 0, stand: null, bo: null, scene: 'mid', refOpen: false, win: false, q: '', iq: '', hovI: null }; }
   componentDidMount() { this.onResize = () => { if (this.mapEl) { const w = Math.round(this.mapEl.offsetWidth); if (Math.abs(w - (this.state.mapW || 0)) > 4) this.setState({ mapW: w }); } }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
   renderVals() {
@@ -461,8 +472,8 @@ class Component extends DCLogic {
       const edge = b.lk ? '#1B211E' : core + 'CC';
       const glow = !BO && !b.lk && b.h >= 0 ? ',0 0 12px ' + core + '55' : '';
       const sel = st.picked === i;
-      const hot = st.hov === i;
-      const dimmed = !match(b) || (st.hov !== null && !hot);
+      const hot = st.hov === i || (!!st.hovI && st.hovI.includes(i));
+      const dimmed = !match(b) || ((st.hov !== null || !!st.hovI) && !hot);
       const ring = (b.lk ? '0 0 0 1px #0B2A1C' : '0 0 0 0 transparent') + glow + ',';
       const lockAnim = '';
       return {
@@ -490,6 +501,9 @@ class Component extends DCLogic {
     const itemHay = (e) => NORM(e.name + ' ' + (e.kind === 'PET' ? 'pet' : '') + ' ' + (e.kind === 'S' || e.kind === 'P' ? 'tbd' : '') + ' ' + (e.v > D.cap ? 'cap' : '') + ' ' + e.src.join(' '));
     const itemList = Object.values(itemMap).filter(e => !IQ || itemHay(e).includes(IQ)).sort((a, c) => a.name.localeCompare(c.name)).map(e => ({
       name: e.name, val: fmt(Math.min(e.v, D.cap)), title: e.name + ' — ' + e.src.join(', '),
+      enter: () => { const ix = e.src.map(n => D.bosses.findIndex(b => b.name === n)).filter(x => x >= 0); this.setState({ hovI: ix }); },
+      leave: () => this.setState({ hovI: null }),
+      pick: () => { const ix = D.bosses.findIndex(b => b.name === e.src[0]); if (ix >= 0) this.setState({ picked: ix, hovI: null }); },
       cap: e.v > D.cap, tbd: e.kind === 'S' || e.kind === 'P', pet: e.kind === 'PET' }));
     const bossList = D.zones.map(z => z.num).filter(n => st.side !== 'bosses' || st.zoneOpen === null || n === st.zoneOpen).sort((a, c) => a - c).map(n => ({ num: n,
       ctl: zoneByNum[n].ctl >= 0 ? '⚡ ' + T[zoneByNum[n].ctl].name.toUpperCase() : (zoneByNum[n].counts.some(v => v > 0) ? '⚠ TIED' : '⚠ FENCE DOWN'),
@@ -514,7 +528,7 @@ class Component extends DCLogic {
         : lp === 'right' ? 'left:calc(' + b.x + '% + ' + (r + g) + 'px);top:' + b.y + '%;transform:translateY(-50%)'
         : 'left:calc(' + b.x + '% - ' + (r + g) + 'px);top:' + b.y + '%;transform:translate(-100%,-50%)';
     });
-    const shown = st.allNames && (MAPBIG || st.zoneOpen !== null) ? D.bosses.map((b, i) => i).filter(i => match(D.bosses[i]) || st.hov === i) : st.hov !== null ? [st.hov] : [];
+    const shown = st.allNames && (MAPBIG || st.zoneOpen !== null) ? D.bosses.map((b, i) => i).filter(i => match(D.bosses[i]) || st.hov === i) : st.hov !== null ? [st.hov] : (st.hovI || []);
     const hoverInfo = (i) => {
       const b = D.bosses[i], hot = st.hov === i;
       if (!hot) return { hot: false };
@@ -705,7 +719,7 @@ class Component extends DCLogic {
       mapRef: this.mapRef || (this.mapRef = (el) => { if (!el) return; this.mapEl = el; const w = Math.round(el.offsetWidth); if (w && Math.abs(w - (this.state.mapW || 0)) > 4) this.setState({ mapW: w }); }),
       toggleNames: () => this.setState({ allNames: !st.allNames }), namesOn: st.allNames ? 'true' : 'false',
       namesTrack: 'position:relative;width:30px;height:17px;border-radius:999px;transition:background .15s;background:' + (st.allNames ? '#F0B43CCC' : '#F6F0DE26'),
-      namesKnob: 'position:absolute;top:2px;left:' + (st.allNames ? '15px' : '2px') + ';width:13px;height:13px;border-radius:50%;background:#F6F0DED9;transition:left .15s', pins, zoneHits, powerZones, darkZones, zoneLabels: ZOOM && !MAPBIG ? zoneLabels.filter(z => z.num !== st.zoneOpen) : zoneLabels, zoneHead: ZOOM && !MAPBIG ? zoneLabels.filter(z => z.num === st.zoneOpen).map(z => ({ ...z, style: 'position:absolute;left:3%;top:3%;z-index:6;background:transparent;border:0;padding:0;font:inherit;cursor:pointer;transform:scale(.8);transform-origin:top left' })) : [], zoneRows: boZoneRows, standings, filters, sel, backLabel: st.side === 'zones' ? '← ZONES' : '← SPECIMENS', open: st.picked !== null, notOpen: st.picked === null, fenceDownNow: !BO && downZones.length > 0 && st.picked === null, feedTitle: st.picked !== null ? 'SPECIMEN ' + sel.spec + ' · ZONE ' + sel.zone : 'MAIN FEED', feedTitleStyle: st.picked !== null ? 'color:#F0B43C' : '', close: () => this.setState({ picked: null }) };
+      namesKnob: 'position:absolute;top:2px;left:' + (st.allNames ? '15px' : '2px') + ';width:13px;height:13px;border-radius:50%;background:#F6F0DED9;transition:left .15s', pins, zoneHits, powerZones, darkZones, zoneLabels: ZOOM && !MAPBIG ? zoneLabels.filter(z => z.num !== st.zoneOpen) : zoneLabels, zoneHead: ZOOM && !MAPBIG ? zoneLabels.filter(z => z.num === st.zoneOpen).map(z => ({ ...z, style: 'position:absolute;left:3%;top:3%;z-index:6;background:transparent;border:0;padding:0;font:inherit;cursor:pointer;transform:scale(.8);transform-origin:top left' })) : [], zoneRows: boZoneRows, standings, filters, sel, backLabel: st.side === 'items' ? '← ITEMS' : '← SPECIMENS', open: st.picked !== null, notOpen: st.picked === null, fenceDownNow: !BO && downZones.length > 0 && st.picked === null, feedTitle: st.picked !== null ? 'SPECIMEN ' + sel.spec + ' · ZONE ' + sel.zone : 'MAIN FEED', feedTitleStyle: st.picked !== null ? 'color:#F0B43C' : '', close: () => this.setState({ picked: null }) };
   }
 }
 
