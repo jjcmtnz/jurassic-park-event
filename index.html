@@ -164,11 +164,16 @@ button{font:inherit}
 <button class="hv-round jp-menu" onClick="{{toggleMenu}}" aria-expanded="{{menuOn}}" aria-label="Menu" style="{{menuBtn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span class="jp-menu-l">MENU</span></button>
 <template data-if="menuOpen">
 <div onClick="{{closeMenu}}" aria-hidden="true" style="position: fixed; inset: 0; z-index: 70"></div>
-<div role="menu" style="position: absolute; right: 0; top: calc(100% + 8px); z-index: 71; min-width: 190px; background: #0F1113; border: 1px solid #2B2F33; border-radius: 10px; padding: 6px; box-shadow: 0 16px 40px #000">
+<div role="menu" style="position: absolute; right: 0; top: calc(100% + 8px); z-index: 71; min-width: 250px; background: #0F1113; border: 1px solid #2B2F33; border-radius: 10px; padding: 6px; box-shadow: 0 16px 40px #000">
 <button class="jp-mi" role="menuitem" onClick="{{openRules}}" style="display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: 9px 12px; color: #E6E8EA; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F0B43C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 10h8M8 14h8M8 18h5"></path></svg>RULES</button>
 <button class="jp-mi" role="menuitem" onClick="{{openTeams}}" style="display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: 9px 12px; color: #E6E8EA; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F0B43C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 20c0-2 1-4 3.5-4S22 18 22 20"></path></svg>TEAMS</button>
 <div style="height: 1px; background: #202326; margin: 4px 6px"></div>
 <button class="jp-mi" role="menuitem" style="display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: 9px 12px; color: #E6E8EA; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F0B43C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M16 9a4 4 0 0 1 0 6"></path><path d="M19 6a8 8 0 0 1 0 12"></path></svg>THEME MUSIC</button>
+<div style="height: 1px; background: #202326; margin: 4px 6px"></div>
+<div style="padding: 6px 12px 2px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.2em; color: #6A7076">REF CONTROLS</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #8C9298">BOARD<span style="display: flex; gap: 4px"><template data-for="sceneBtns" data-as="sb"><button onClick="{{sb.pick}}" aria-pressed="{{sb.on}}" style="{{sb.style}}">{{sb.label}}</button></template></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #8C9298">WINNER<span style="display: flex; gap: 4px"><template data-for="winBtns" data-as="wb"><button onClick="{{wb.pick}}" aria-pressed="{{wb.on}}" style="{{wb.style}}">{{wb.label}}</button></template></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #8C9298">BLACKOUT<span style="display: flex; gap: 4px"><template data-for="boBtns" data-as="bb"><button onClick="{{bb.pick}}" aria-pressed="{{bb.on}}" style="{{bb.style}}">{{bb.label}}</button></template></span></div>
 </div>
 </template>
 </div>
@@ -457,16 +462,7 @@ button{font:inherit}
 <div style="display: flex; justify-content: flex-end; gap: 28px; flex-wrap: wrap; padding: 12px 4px 0; font-size: 12px; color: #8C9298"><span>Specimens actively contained = <b style="color: #E6E8EA">1 pt</b></span><span>Zones actively controlled = <b style="color: #E6E8EA">2 pts</b></span></div>
 </section>
 <div style="display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 18px 4px 4px; min-height: 30px">
-<template data-if="refOpen">
-<div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; padding: 6px 10px; border: 1px solid #24282C; border-radius: 8px; background: #0F1113; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #6A7076">
-<span style="display: flex; align-items: center; gap: 6px">BOARD<template data-for="sceneBtns" data-as="sb"><button onClick="{{sb.pick}}" aria-pressed="{{sb.on}}" style="{{sb.style}}">{{sb.label}}</button></template></span>
-<span style="width: 1px; height: 16px; background: #24282C"></span>
-<span style="display: flex; align-items: center; gap: 6px">WINNER<template data-for="winBtns" data-as="wb"><button onClick="{{wb.pick}}" aria-pressed="{{wb.on}}" style="{{wb.style}}">{{wb.label}}</button></template></span>
-<span style="width: 1px; height: 16px; background: #24282C"></span>
-<span style="display: flex; align-items: center; gap: 6px">BLACKOUT<template data-for="boBtns" data-as="bb"><button onClick="{{bb.pick}}" aria-pressed="{{bb.on}}" style="{{bb.style}}">{{bb.label}}</button></template></span>
-</div>
-</template>
-<template data-if="refAllowed"><button onClick="{{toggleRef}}" title="Ref controls" aria-label="Ref controls" class="bo-switch" style="background: transparent; border: 0; padding: 4px; cursor: pointer; line-height: 0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button></template>
+
 </div>
 
 
