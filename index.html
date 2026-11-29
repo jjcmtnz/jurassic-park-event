@@ -125,8 +125,6 @@ button{font:inherit}
 .side-detail .sd-two div[style*="minmax(220px"] > div{padding-top:1px!important;padding-bottom:1px!important;line-height:1.35}.side-detail .sd-two div[style*="minmax(220px"]{gap:3px 4px!important}
 .jp-close:hover{color:#E6E8EA!important}
 .jp-mi:hover{background:#1A1D20!important}
-@media (max-width:1180px){.jp-menu{height:34px!important;padding:0 12px!important}}
-@media (max-width:520px){.jp-menu-l{display:none}.jp-menu{width:34px;padding:0!important;justify-content:center}}
 .sd-x:hover{background:#2A2E32;color:#F0B43C!important}
 .side-detail .sd-two div[style*="minmax(220px"] > div{gap:4px!important;padding-left:5px!important;padding-right:5px!important}.side-detail .sd-two div[style*="minmax(220px"] > div span[style*="margin-left: 6px"]{margin-left:4px!important}
 .side-detail .sd-one div[style*="minmax(220px"]{display:flex!important;flex-direction:column;flex-wrap:nowrap!important;gap:3px!important;max-height:166px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#3A3F44 transparent}.side-detail .sd-one div[style*="minmax(220px"] > div{flex:none;justify-content:space-between!important;padding:2px 8px!important;font-size:12px!important;line-height:1.35}.side-detail .sd-one div[style*="minmax(220px"] > div > span:last-child{font-size:11px!important}.side-detail .sd-one div[style*="minmax(220px"]::-webkit-scrollbar{width:6px}.side-detail .sd-one div[style*="minmax(220px"]::-webkit-scrollbar-thumb{background:#3A3F44;border-radius:3px}
@@ -138,6 +136,7 @@ button{font:inherit}
 @media (min-width:994px){.side-scroll{padding-left:14px!important;padding-right:8px!important}}
 @media (min-width:560px){.side-detail .sd-one div[style*="minmax(220px"]{padding-right:2px!important;column-gap:4px!important}.side-detail .sd-one div[style*="minmax(220px"] > div{padding-left:6px!important;padding-right:6px!important;gap:4px!important}}
 @media (min-width:560px){.side-detail .sd-one div[style*="minmax(220px"] > div span[style*="margin-left: 6px"]{font-size:8.5px!important;padding:0 3px!important;margin-left:4px!important;letter-spacing:.06em!important}.side-detail .sd-one div[style*="minmax(220px"] > div > span:last-child{font-size:9.5px!important}}
+.jp-menu:hover{color:#C3C8CC!important;border-color:#2B2F33!important}
 </style>
 
 </head>
@@ -161,7 +160,7 @@ button{font:inherit}
 <div class="jp-sub" style="display: flex; align-items: baseline; justify-content: center; gap: 12px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; line-height: 1"><span style="font-size: 10.5px; letter-spacing: 0.24em; color: #8C9298">A TERRITORY CONTROL EVENT</span></div>
 </div>
 <div class="jp-navwrap" style="position: relative; display: flex; align-items: center; justify-content: flex-end">
-<button class="hv-round jp-menu" onClick="{{toggleMenu}}" aria-expanded="{{menuOn}}" aria-label="Menu" style="{{menuBtn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span class="jp-menu-l">MENU</span></button>
+<button class="hv-round jp-menu" onClick="{{toggleMenu}}" aria-expanded="{{menuOn}}" aria-label="Menu" style="{{menuBtn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
 <template data-if="menuOpen">
 <div onClick="{{closeMenu}}" aria-hidden="true" style="position: fixed; inset: 0; z-index: 70"></div>
 <div role="menu" style="position: absolute; right: 0; top: calc(100% + 8px); z-index: 71; min-width: 250px; background: #0F1113; border: 1px solid #2B2F33; border-radius: 10px; padding: 6px; box-shadow: 0 16px 40px #000">
@@ -577,7 +576,7 @@ class Component extends DCLogic {
       closePanel: () => this.setState({ panel: null }),
       openRules: () => this.setState({ panel: 'rules', menu: false }), openTeams: () => this.setState({ panel: 'teams', menu: false }),
       toggleMenu: () => this.setState({ menu: !st.menu }), closeMenu: () => this.setState({ menu: false }), menuOpen: !!st.menu, menuOn: st.menu ? 'true' : 'false',
-      menuBtn: 'display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;cursor:pointer;background:#121416;font-family:\'JetBrains Mono\',monospace;font-size:10.5px;letter-spacing:.16em;border:1px solid ' + (st.menu || st.panel ? '#F0B43C;color:#F0B43C' : '#3A3F44;color:#E6E8EA'),
+      menuBtn: 'display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:8px;cursor:pointer;background:transparent;border:1px solid transparent;color:' + (st.menu || st.panel ? '#F0B43C' : '#5C6268'),
       rulesOn: st.panel === 'rules' ? 'true' : 'false', teamsOn: st.panel === 'teams' ? 'true' : 'false',
       rulesBtn: 'font-family:\'JetBrains Mono\',monospace;font-size:10.5px;letter-spacing:.16em;border-radius:999px;padding:0 14px;height:36px;cursor:pointer;background:#121416;border:1px solid ' + (st.panel === 'rules' ? '#F0B43C;color:#F0B43C' : '#3A3F44;color:#E6E8EA'),
       teamsBtn: 'font-family:\'JetBrains Mono\',monospace;font-size:10.5px;letter-spacing:.16em;border-radius:999px;padding:0 14px;height:36px;cursor:pointer;background:#121416;border:1px solid ' + (st.panel === 'teams' ? '#F0B43C;color:#F0B43C' : '#3A3F44;color:#E6E8EA'),
