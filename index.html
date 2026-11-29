@@ -575,7 +575,7 @@ class Component extends DCLogic {
     const panelVals = { panelOpen: !!st.panel, showRulesPanel: st.panel === 'rules', showTeamsPanel: st.panel === 'teams',
       closePanel: () => this.setState({ panel: null }),
       openRules: () => this.setState({ panel: 'rules', menu: false }), openTeams: () => this.setState({ panel: 'teams', menu: false }),
-      toggleMusic: () => { try { if (!this.audio) { this.audio = new Audio('theme.mp3'); this.audio.loop = true; this.audio.volume = 0.5; } if (this.state.music) { this.audio.pause(); this.setState({ music: false }); } else { const pr = this.audio.play(); if (pr && pr.catch) pr.catch(() => this.setState({ music: false })); this.setState({ music: true }); } } catch (e) {} }, musicOn: st.music ? 'true' : 'false', musicIcon: st.music ? '■' : '▶',
+      toggleMusic: () => { try { if (!this.audio) { this.audio = new Audio('welcome.mp3'); this.audio.loop = true; this.audio.volume = 0.5; } if (this.state.music) { this.audio.pause(); this.setState({ music: false }); } else { const pr = this.audio.play(); if (pr && pr.catch) pr.catch(() => this.setState({ music: false })); this.setState({ music: true }); } } catch (e) {} }, musicOn: st.music ? 'true' : 'false', musicIcon: st.music ? '■' : '▶',
       toggleMenu: () => this.setState({ menu: !st.menu }), closeMenu: () => this.setState({ menu: false }), menuOpen: !!st.menu, menuOn: st.menu ? 'true' : 'false',
       menuBtn: 'display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:8px;cursor:pointer;background:transparent;border:1px solid transparent;color:' + (st.menu || st.panel ? '#F0B43C' : '#5C6268'),
       rulesOn: st.panel === 'rules' ? 'true' : 'false', teamsOn: st.panel === 'teams' ? 'true' : 'false',
