@@ -194,7 +194,7 @@ button{font:inherit}
 <template data-if="notBo">
 <span style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298; margin-right: 2px">TEAMS</span>
 <template data-for="filters" data-as="f">
-<button class="hv-chip" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}"><span style="{{f.dot}}"></span>{{f.label}}</button>
+<button class="hv-chip" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}"><template data-if="f.hasPts"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6A7076;margin-right:6px">{{f.rank}}</span></template><span style="{{f.dot}}"></span>{{f.label}}<template data-if="f.hasPts"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#F2F3F4;margin-left:8px">{{f.pts}}</span></template></button>
 </template>
 </span>
 </template>
@@ -303,7 +303,7 @@ button{font:inherit}
 <div class="side-box" style="flex: 1 1 274px; min-width: 0; min-height: 420px; position: relative; border-left: 1px solid #2B2F33; background-color: #0F1113">
 <div class="side-foot" style="position: absolute; left: 0; right: 0; bottom: 0; height: 52px; box-sizing: border-box; border-top: 1px solid #24282C; background: #0F1113; display: flex; align-items: center; justify-content: center; padding: 0 12px"><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; padding: 0"><template data-for="teamLegend" data-as="t"><span style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: #C3C8CC; white-space: nowrap"><span style="{{t.dot}}"></span>{{t.name}}</span></template></div></div>
 <div class="side-scroll {{scrollCls}}" style="position: absolute; inset: 0 0 52px 0; overflow-y: auto; scrollbar-gutter: stable; padding: 16px 12px 16px 18px; display: flex; flex-direction: column; gap: 6px">
-<div style="position: sticky; top: -16px; z-index: 3; margin: -16px 0 4px; padding: 16px 0 10px; background: #0F1113; border-bottom: 1px solid #202326"><div style="display: flex; gap: 4px"><button class="hv-tab" onClick="{{tabB}}" aria-pressed="{{tabBOn}}" style="{{tabBStyle}}">ZONES</button><button class="hv-tab" onClick="{{tabS}}" aria-pressed="{{tabSOn}}" aria-disabled="{{tabSDis}}" style="{{tabSStyle}}">SPECIMEN</button><button class="hv-tab" onClick="{{tabI}}" aria-pressed="{{tabIOn}}" style="{{tabIStyle}}">ITEMS</button></div></div>
+<div style="position: sticky; top: -16px; z-index: 3; margin: -16px 0 4px; padding: 16px 0 10px; background: #0F1113; border-bottom: 1px solid #202326"><div style="display: flex; gap: 4px"><button class="hv-tab" onClick="{{tabB}}" aria-pressed="{{tabBOn}}" style="{{tabBStyle}}">BOARD</button><button class="hv-tab" onClick="{{tabS}}" aria-pressed="{{tabSOn}}" aria-disabled="{{tabSDis}}" style="{{tabSStyle}}">SPECIMEN</button><button class="hv-tab" onClick="{{tabI}}" aria-pressed="{{tabIOn}}" style="{{tabIStyle}}">ITEMS</button></div></div>
 <template data-if="open">
 <div class="side-detail" style="display: flex; flex-direction: column; gap: 16px">
 
@@ -393,10 +393,11 @@ button{font:inherit}
 <div style="display: flex; flex-direction: column">
 <div class="sp-search" style="position: sticky; top: 0; z-index: 2; background: #0F1113; padding: 2px 0 10px; display: flex; align-items: center; gap: 6px"><div style="position: relative; flex: 1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A7076" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" value="{{q}}" onInput="{{onSearch}}" placeholder="Search specimens" aria-label="Search specimens" spellcheck="false" autocomplete="off" style="width: 100%; box-sizing: border-box; background: #15181B; border: 1px solid #2B2F33; border-radius: 7px; padding: 7px 28px 7px 30px; color: #E6E8EA; font: inherit; font-size: 13px; outline: none"><template data-if="hasQ"><button class="hv-cell" onClick="{{clearQ}}" aria-label="Clear search" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #8C9298; cursor: pointer; font-size: 15px; line-height: 1; padding: 4px 6px">×</button></template></div></div>
 <template data-if="noMatch"><div style="padding: 10px 2px; color: #8C9298; font-size: 13px">No specimens match that search.</div></template>
+<div style="display:flex;justify-content:space-between;padding:2px 0 6px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;color:#5A6066"><span>ZONE</span><span>CONTROLLED BY</span></div>
 <template data-for="bossList" data-as="g">
 <button class="zfold" onClick="{{g.toggle}}" aria-expanded="{{g.expanded}}" style="display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid #202326; padding: 0; color: inherit; cursor: pointer; font: inherit">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298; padding: 10px 0 4px; display: flex; justify-content: space-between; align-items: center"><span style="white-space: nowrap; display: flex; align-items: center; gap: 7px">ZONE {{g.num}}<span class="zf-act" style="font-size: 11px; color: #8C9298">{{g.act}}</span></span><span class="zt" style="{{g.ctlStyle}}">{{g.ctl}}</span></div>
-<div style="display: flex; gap: 2px; padding: 1px 0 10px" aria-hidden="true"><template data-for="g.meter" data-as="m"><span style="{{m.style}}"></span></template></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298; padding: 10px 0 4px; display: flex; justify-content: space-between; align-items: flex-start"><span style="white-space: nowrap; display: flex; align-items: center; gap: 7px; padding-top: 2px">ZONE {{g.num}}<span class="zf-act" style="font-size: 11px; color: #8C9298">{{g.act}}</span></span><span style="display:flex;align-items:baseline;gap:7px;min-width:0;max-width:78%;margin-left:10px;white-space:nowrap"><span style="font-family:'IBM Plex Sans',sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:#6A7076">{{g.pre}}</span><span style="{{g.ctlStyle}};overflow:hidden;text-overflow:ellipsis">{{g.ctl}}</span></span></div>
+<div style="display: flex; align-items: center; gap: 4px; padding: 2px 0 10px" aria-hidden="true"><template data-for="g.meter" data-as="m"><svg viewBox="0 0 24 24" width="19" height="19" style="flex:none;overflow:visible"><path d="M1.5 15.5C5 12.5 8 10.6 11 10.2L12.6 7.4 13.2 4.6C13.4 3.7 14 3.3 15 3.3H20.6C21.6 3.3 22.4 4 22.4 5V5.6L19.2 6.4 19.4 7.3H16.4L15.6 8.8 15.3 10.6 17.2 11.6 16.9 12.5 15 12.1 14.6 14 15.2 17.2 16.8 19.6H13.7L12.6 16.6H10.6L11 19.6H8.2L8.4 16.2C5.8 16.1 3.6 15.9 1.5 15.5Z" fill="{{m.fill}}" stroke="{{m.stroke}}" stroke-width="1.4" stroke-linejoin="round"></path></svg></template><span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#8C9298">{{g.cnt}}</span></div>
 </button>
 <template data-for="g.shown" data-as="b">
 <button class="hv-line" onClick="{{b.pick}}" onMouseEnter="{{b.enter}}" onMouseLeave="{{b.leave}}" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-radius: 4px; color: #E6E8EA; cursor: pointer; padding: 5px 6px; font-size: 13px">
@@ -567,9 +568,11 @@ class Component extends DCLogic {
       pick: () => { const ix = D.bosses.findIndex(b => b.name === e.src[0]); if (ix >= 0) this.setState({ picked: ix, hovI: null, side: 'spec' }); },
       cap: e.v > D.cap, tbd: e.kind === 'S' || e.kind === 'P', pet: e.kind === 'PET' }));
     const bossList0 = D.zones.map(z => z.num).sort((a, c) => a - c).map(n => ({ num: n,
-      ctl: zoneByNum[n].ctl >= 0 ? '⚡ ' + T[zoneByNum[n].ctl].name.toUpperCase() : (zoneByNum[n].counts.some(v => v > 0) ? '⚠ TIED' : '⚠ FENCE DOWN'),
-      meter: (() => { const z = zoneByNum[n]; const segs = []; z.counts.map((c, i) => ({ c, i })).sort((a, b) => b.c - a.c).forEach(({ c, i }) => { for (let k = 0; k < c; k++) segs.push(T[i].color); }); const tot = D.bosses.filter(b => b.zone === n).length; while (segs.length < tot) segs.push('#2A2E32'); return segs.map(c => ({ style: 'flex:1;height:5px;background:' + c })); })(),
-      ctlStyle: 'font-family:\'JetBrains Mono\',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;white-space:nowrap;color:' + (zoneByNum[n].ctl >= 0 ? T[zoneByNum[n].ctl].color : '#D7DCE0'),
+      ctl: (() => { const z = zoneByNum[n], tot = D.bosses.filter(b => b.zone === n).length, mx = Math.max(...z.counts); return z.ctl >= 0 ? '⚡ ' + T[z.ctl].name.toUpperCase() : (mx > 0 ? '⚠ TIED' : '⚠ FENCE DOWN'); })(),
+      pre: '',
+      cnt: (() => { const z = zoneByNum[n], tot = D.bosses.filter(b => b.zone === n).length, mx = Math.max(...z.counts); return z.ctl >= 0 ? z.counts[z.ctl] + '/' + tot : (mx > 0 ? mx + ' each' : ''); })(),
+      meter: (() => { const z = zoneByNum[n]; const mx = Math.max(...z.counts); const out = []; z.counts.map((c, i) => ({ c, i })).sort((a, b) => b.c - a.c).forEach(({ c, i }) => { const col = z.ctl === i ? T[i].color : T[i].color + (z.ctl < 0 && c === mx && mx > 0 ? '99' : '4D'); for (let k = 0; k < c; k++) out.push({ fill: col, stroke: 'none' }); }); const tot = D.bosses.filter(b => b.zone === n).length; while (out.length < tot) out.push({ fill: 'none', stroke: '#3A3F44' }); return out; })(),
+      ctlStyle: 'font-family:\'JetBrains Mono\',monospace;font-size:11.5px;font-weight:600;letter-spacing:.14em;white-space:nowrap;color:' + (zoneByNum[n].ctl >= 0 ? T[zoneByNum[n].ctl].color : '#D7DCE0'),
       rows: D.bosses.map((b, i) => ({ b, i })).filter(o => o.b.zone === n && fmatch(o.b) && qmatch(o.b)).sort((p, q) => SPEC.get(p.b.name) - SPEC.get(q.b.name)).map(({ b, i }) => ({
         spec: SID(b), name: b.name, hvt: b.big, locked: b.lk, unlocked: !b.lk, lockBadge: b.lk ? 'flex:none;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:' + T[b.h].color : '', holder: b.h >= 0 ? T[b.h].name : 'Uncontrolled', gp: b.h >= 0 ? fmt(b.totals[b.h]) : '—',
         color: b.h >= 0 ? T[b.h].color : '#8C9298',
@@ -640,7 +643,7 @@ class Component extends DCLogic {
       return {
         num: z.num, pick: () => toggleZone(z.num), label: 'ZONE ' + z.num, armed, down,
         enter: () => { if (this.state.hovZone !== z.num) this.setState({ hovZone: z.num }); }, leave: () => { if (this.state.hovZone !== null) this.setState({ hovZone: null }); },
-        sub: BO ? 'NO SIGNAL' : (down ? 'FENCE DOWN' : 'SECURED · ' + T[z.ctl].name.toUpperCase()),
+        sub: BO ? 'NO SIGNAL' : (down ? 'FENCE DOWN' : 'CONTROLLED · ' + T[z.ctl].name.toUpperCase()),
         style: 'position:absolute;left:' + z.lx + '%;top:' + z.ly + '%;transform:translate(-50%,-50%) scale(' + LK + ');cursor:pointer;z-index:2;background:transparent;padding:0;border:0;font:inherit',
         plate: 'display:inline-flex;flex-direction:column;align-items:center;gap:3px;padding:4px 9px 4px 11px;border-radius:6px;white-space:nowrap;transition:all .15s;' + (open ? 'opacity:1;background:#0A1310D9;box-shadow:0 4px 14px #00000088;border:1px solid ' + (tc || '#D9C79A') : st.allNames ? 'opacity:.85;background:#0A131099;border:1px solid transparent' : 'opacity:1;background:#0A1310CC;box-shadow:0 4px 14px #00000066;border:1px solid ' + (down ? '#D7DCE066' : '#FFFFFF14')),
         nameStyle: "font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;letter-spacing:.28em;color:" + (BO ? '#8C9298' : (tc || '#D9C79A')),
@@ -742,9 +745,9 @@ class Component extends DCLogic {
       breakdown: s.held + ' specimens · ' + s.zones + ' zone' + (s.zones === 1 ? '' : 's'),
       gp: fmt(s.gp)
     }));
-    const fdefs = [['all', 'All', null]].concat(T.map((t, i) => [String(i), t.name, t.color])).concat([['unc', 'Uncontrolled', '#8E9A93'], ['lock', 'Locked', '#F6F0DE']]);
-    const filters = fdefs.map(([k, label, c]) => ({
-      label, on: st.filter === k ? 'true' : 'false',
+    const fdefs = [['all', 'All', null]].concat(ranked.map((r, ri) => [String(r.team), T[r.team].name, T[r.team].color, ri + 1, r.pts])).concat([['unc', 'Uncontrolled', '#8E9A93'], ['lock', 'Locked', '#F6F0DE']]);
+    const filters = fdefs.map(([k, label, c, rk, pts]) => ({
+      label, hasPts: pts != null, rank: rk || '', pts: pts != null ? pts : '', on: st.filter === k ? 'true' : 'false',
       dot: c ? 'display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:' + c : 'display:none',
       style: 'cursor:pointer;display:flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid ' + (st.filter === k ? '#F0B43C99' : '#24282C') + ';' +
         (st.filter === k ? 'background:#F0B43C1F;color:#F0B43C' : 'background:transparent;color:#B9BEC2'),
