@@ -622,6 +622,8 @@ class Component extends DCLogic {
       if (!hot) return { hot: false };
       if (BO && b.lk) return { hot: true, who: 'Locked · ' + T[b.h].name, color: T[b.h].color, gp: '', dot: 'display:none', hasLead: false, lead: '' };
       if (BO) return { hot: true, who: 'No signal', color: '#FF6B5B', gp: '', dot: 'display:none', hasLead: false, lead: '' };
+      if (b.lk && b.h >= 0) return { hot: true, who: 'Locked by ' + T[b.h].name, color: T[b.h].color, gp: '', hasLead: false, lead: '',
+        dot: 'display:inline-block;flex:none;width:.7em;height:.7em;border-radius:50%;background:' + T[b.h].color };
       if (b.h < 0) return { hot: true, who: 'Uncontrolled', color: '#A9AFB4', gp: '', dot: 'display:none', hasLead: false, lead: '' };
       const sorted = b.totals.map((v, k) => ({ v, k })).sort((p, q) => q.v - p.v);
       const second = sorted.find(o => o.k !== b.h);
