@@ -194,7 +194,7 @@ button{font:inherit}
 <template data-if="notBo">
 <span style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C9298; margin-right: 2px">TEAMS</span>
 <template data-for="filters" data-as="f">
-<button class="hv-chip" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}"><template data-if="f.hasPts"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6A7076;margin-right:6px">{{f.rank}}</span></template><span style="{{f.dot}}"></span>{{f.label}}<template data-if="f.hasPts"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#F2F3F4;margin-left:8px">{{f.pts}}</span></template></button>
+<button class="hv-chip" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}"><template data-if="f.hasPts"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6A7076;margin-right:6px">{{f.rank}}</span></template><span style="{{f.dot}}"></span>{{f.label}}</button>
 </template>
 </span>
 </template>
