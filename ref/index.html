@@ -198,6 +198,7 @@ function render() {
     app.innerHTML = h; return;
   }
   const P = pending(), list = shown();
+  document.title = (S.authed && P.length ? '(' + P.length + ') ' : '') + 'Ref Station · Jurassic Park: Lockdown';
   let it = selItem(); if (it && S.tab === 'P' && it.state !== 'P') it = null; // left the queue: don't keep showing it under Pending
   h += '<main class="' + (it ? 'has' : '') + '"><section class="list"><div class="tabs"><button class="tab ' + (S.tab === 'P' ? 'on' : '') + '" onclick="S.tab=\'P\';render();thumbs()">PENDING<span class="n">' + (S.fresh || S.items.length ? P.length : '…') + '</span></button><button class="tab ' + (S.tab === 'C' ? 'on' : '') + '" onclick="S.tab=\'C\';render();thumbs()">ALL DROPS</button></div><div class="items">';
   if (S.loading && !S.fresh && !S.items.length) h += '<div class="empty">Loading drops…</div>';
@@ -212,7 +213,7 @@ function render() {
     const t = teamOf(it), sh = S.shots[key(it)];
     h += '<button class="btn quiet back" onclick="S.sel=null;render()">← ALL DROPS</button>';
     h += isUrl(sh) ? '<img class="shot" referrerpolicy="no-referrer" src="' + esc(sh) + '" alt="Screenshot" onerror="S.shots[\'' + key(it) + '\']=\'none\';S.shotWhy[\'' + key(it) + '\']=\'The image link wouldn\\\'t load.\';render()" onclick="S.zoom=\'' + esc(sh) + '\';render()">' : '<div class="shotph">' + (!it.web ? 'NO SCREENSHOT · ENTERED ON THE SHEET' : sh === 'none' ? 'SCREENSHOT NOT FOUND' + (S.shotWhy[key(it)] ? '<span style="display:block;margin-top:8px;font-family:IBM Plex Sans,sans-serif;letter-spacing:0;font-size:12px;color:#8C9298">' + esc(S.shotWhy[key(it)]) + ' <button class="btn quiet" style="padding:2px 6px" onclick="delete S.shots[\'' + key(it) + '\'];getShot(selItem())">TRY AGAIN</button></span>' : '') : 'LOADING SCREENSHOT…') + '</div>';
-    if (it.drive || S.shotBackup[key(it)]) h += '<div style="margin-top:6px;font-size:11.5px;color:#8C9298;display:flex;gap:10px;justify-content:flex-end">' + (S.shotBackup[key(it)] ? '<span>Showing the Drive backup (the Discord post is gone)</span>' : '') + (it.drive ? '<a href="https://drive.google.com/file/d/' + esc(it.drive) + '/view" target="_blank" rel="noopener" style="color:#8C9298">Drive backup ↗</a>' : '') + '</div>';
+    if (S.shotBackup[key(it)]) h += '<div style="margin-top:6px;font-size:11.5px;color:#8C9298;text-align:right">Showing the backup copy (the Discord post is gone)</div>';
     h += '<div class="head"><div style="flex:1;min-width:0"><h2>' + esc(it.item || it.drop) + '</h2><div class="sub">' + (it.apex ? '👑 Apex Predator · ' : 'Specimen · ') + esc(it.spec) + (it.sector ? ' · ' + esc(it.sector) : '') + '</div></div><div class="st ' + it.state + '" style="padding-top:6px">' + stLabel(it.state) + '</div></div>';
     h += '<div class="facts"><div><div class="k">TEAM</div><div class="v"><span class="dot" style="background:' + t.color + '"></span>' + esc(t.name) + '</div></div><div><div class="k">PLAYER</div><div class="v">' + esc(it.player) + '</div></div><div><div class="k">VALUE</div><div class="v">' + valueCell(it) + '</div></div><div><div class="k">SUBMITTED</div><div class="v">' + esc(when(it)) + '</div></div></div>';
     const shownNote = (it.note || '').replace(/(^| · )Checked by [^·]+$/, '').replace(/^(reject|❌).*$/i, '');
@@ -258,7 +259,8 @@ function valueCell(it) {
 function startEdit() { const it = selItem(); const pt = it.pet || ''; S.edit = { team: it.team, player: it.player, drop: it.drop, q: '', time: localInput(it), note: (it.note || '').replace(/(^| · )Checked by [^·]+$/, ''), pet: /\(manual\)$/.test(pt) ? (/^Pet Lock/.test(pt) ? 'lock' : 'nolock') : 'auto' }; S.mode = 'edit'; render(); }
 function logout() { localStorage.removeItem('jpRefCode'); S.code = ''; S.authed = false; S.items = []; render(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (S.zoom) S.zoom = null; else if (S.mode) S.mode = null; render(); } });
-setInterval(() => { if (S.authed && !S.busy && !S.mode && document.visibilityState === 'visible') load(true); }, 60000);
+setInterval(() => { if (S.authed && !S.busy && !S.mode && document.visibilityState === 'visible') load(true); }, 15000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.authed && !S.busy && !S.mode) load(true); });
 
 /* Preview data for ?mock — nothing is sent anywhere. */
 function mock(b) {

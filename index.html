@@ -559,10 +559,10 @@ class Component extends ViewBase {
     if (!f || !/^image\//.test(f.type)) { this.setState({ sub: { ...S, shotErr: 'That file isn\'t an image.' } }); return; }
     const url = URL.createObjectURL(f), img = new Image();
     img.onload = () => {
-      const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-      const data = c.toDataURL('image/jpeg', 0.85);
+      const data = c.toDataURL('image/jpeg', 0.8);
       this.setState({ sub: { ...(this.state.sub || {}), shot: data, shotErr: '', err: '' } });
     };
     img.onerror = () => this.setState({ sub: { ...(this.state.sub || {}), shotErr: 'Couldn\'t open that image. Try a PNG or JPG.' } });
