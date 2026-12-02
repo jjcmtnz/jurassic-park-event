@@ -54,7 +54,7 @@ main{display:grid;grid-template-columns:380px 1fr;min-height:calc(100vh - 62px)}
 .empty{padding:40px 22px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
 .detail{padding:22px 26px 40px;min-width:0}
 .shot{display:block;width:100%;max-height:58vh;object-fit:contain;background:#0E1012;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
-.shotph{height:300px;border:1px dashed var(--line2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--dim);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em}
+.shotph{height:300px;flex-direction:column;text-align:center;border:1px dashed var(--line2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--dim);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em}
 .head{display:flex;align-items:flex-start;gap:14px;margin:18px 0 4px}
 .head h2{margin:0;font-size:20px;font-weight:600}
 .head .sub{color:var(--muted);font-size:13px;margin-top:4px}
@@ -99,7 +99,7 @@ textarea{background:var(--panel2);border:1px solid var(--line2);border-radius:7p
 const API = 'https://script.google.com/macros/s/AKfycbzQ2C27ke6OGKhaVwsYgnDCJT97MzTORTXUFKJYzartHV2bVA9BB2elBJrosPXzISyl/exec';
 const MOCK = /[?&]mock/.test(location.search);
 const REASONS = ["Screenshot doesn't show the drop", 'Wrong team', 'Already submitted', 'Not a valid drop', "Can't read the screenshot", 'Dropped before the event'];
-const S = { code: localStorage.getItem('jpRefCode') || '', name: localStorage.getItem('jpRefName') || '', authed: false, loading: false, items: [], drops: [], teams: [], tab: 'P', sel: null, mode: null, reason: '', other: '', edit: {}, busy: false, err: '', shots: {}, zoom: null, toast: '' };
+const S = { code: localStorage.getItem('jpRefCode') || '', name: localStorage.getItem('jpRefName') || '', authed: false, loading: false, items: [], drops: [], teams: [], tab: 'P', sel: null, mode: null, reason: '', other: '', edit: {}, busy: false, err: '', shots: {}, shotWhy: {}, zoom: null, toast: '' };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const isUrl = u => typeof u === 'string' && /^(https?:|data:)/.test(u);
 const key = it => it.team + ':' + it.row + ':' + it.fp;
@@ -139,7 +139,7 @@ function thumbs() {
 }
 async function getShot(it) {
   const k = key(it); if (S.shots[k]) return; if (!it.web || !it.msg) { S.shots[k] = 'none'; return; } S.shots[k] = 'loading';
-  try { const r = await call({ action: 'shot', team: it.team, msg: it.msg }); S.shots[k] = r.ok ? r.url : 'none'; }
+  try { const r = await call({ action: 'shot', team: it.team, msg: it.msg }); S.shots[k] = r.ok ? r.url : 'none'; if (!r.ok) S.shotWhy[k] = r.why || r.error || ''; }
   catch (x) { S.shots[k] = 'none'; }
   render();
 }
@@ -188,7 +188,8 @@ function render() {
       '<button class="btn gold" style="width:100%;margin-top:18px;padding:11px 0" ' + (S.busy ? 'disabled' : '') + '>' + (S.busy ? 'CHECKING…' : 'SIGN IN') + '</button></form>';
     app.innerHTML = h; return;
   }
-  const P = pending(), list = shown(), it = selItem();
+  const P = pending(), list = shown();
+  let it = selItem(); if (it && S.tab === 'P' && it.state !== 'P') it = null; // left the queue: don't keep showing it under Pending
   h += '<main class="' + (it ? 'has' : '') + '"><section class="list"><div class="tabs"><button class="tab ' + (S.tab === 'P' ? 'on' : '') + '" onclick="S.tab=\'P\';render();thumbs()">PENDING<span class="n">' + P.length + '</span></button><button class="tab ' + (S.tab === 'C' ? 'on' : '') + '" onclick="S.tab=\'C\';render();thumbs()">ALL DROPS</button></div><div class="items">';
   if (S.loading && !S.items.length) h += '<div class="empty">Loading drops…</div>';
   else if (!list.length) h += '<div class="empty">' + (S.tab === 'P' ? 'Nothing waiting. 🦖<br>New submissions show up here.' : 'No drops yet.') + '</div>';
@@ -197,11 +198,11 @@ function render() {
     h += '<button class="it ' + (key(x) === S.sel ? 'on' : '') + '" onclick="pick(\'' + key(x) + '\')"><span class="th" style="' + (isUrl(sh) ? 'background-image:url(&quot;' + esc(sh) + '&quot;)' : '') + '"></span><span class="mid"><div class="t1">' + esc(x.item || x.drop) + '</div><div class="t2"><span class="dot" style="background:' + t.color + '"></span>' + esc(t.name) + ' · ' + esc(x.player) + '</div></span><span style="text-align:right"><div class="st ' + x.state + '">' + (x.state === 'P' ? esc(ago(x)) : stLabel(x.state).split(' ·')[0]) + '</div></span></button>';
   });
   h += '</div></section><section class="detail">';
-  if (!it) h += '<div class="empty" style="padding-top:18vh">' + (P.length ? 'Pick a drop on the left to check it.' : 'All caught up.') + '</div>';
+  if (!it) h += '<div class="empty" style="padding-top:18vh">' + (S.tab === 'P' ? (P.length ? 'Pick a drop on the left to check it.' : '<span class="mono" style="font-size:11px;color:#E6E8EA">NO PENDING DROPS</span><br><span style="display:inline-block;margin-top:8px">All caught up. 🦖</span>') : 'Pick a drop on the left to see it.') + '</div>';
   else {
     const t = teamOf(it), sh = S.shots[key(it)];
     h += '<button class="btn quiet back" onclick="S.sel=null;render()">← ALL DROPS</button>';
-    h += isUrl(sh) ? '<img class="shot" src="' + esc(sh) + '" alt="Screenshot" onclick="S.zoom=\'' + esc(sh) + '\';render()">' : '<div class="shotph">' + (!it.web ? 'NO SCREENSHOT · ENTERED ON THE SHEET' : sh === 'none' ? 'SCREENSHOT NOT FOUND' : 'LOADING SCREENSHOT…') + '</div>';
+    h += isUrl(sh) ? '<img class="shot" referrerpolicy="no-referrer" src="' + esc(sh) + '" alt="Screenshot" onerror="S.shots[\'' + key(it) + '\']=\'none\';S.shotWhy[\'' + key(it) + '\']=\'The image link wouldn\\\'t load.\';render()" onclick="S.zoom=\'' + esc(sh) + '\';render()">' : '<div class="shotph">' + (!it.web ? 'NO SCREENSHOT · ENTERED ON THE SHEET' : sh === 'none' ? 'SCREENSHOT NOT FOUND' + (S.shotWhy[key(it)] ? '<span style="display:block;margin-top:8px;font-family:IBM Plex Sans,sans-serif;letter-spacing:0;font-size:12px;color:#8C9298">' + esc(S.shotWhy[key(it)]) + ' <button class="btn quiet" style="padding:2px 6px" onclick="delete S.shots[\'' + key(it) + '\'];getShot(selItem())">TRY AGAIN</button></span>' : '') : 'LOADING SCREENSHOT…') + '</div>';
     h += '<div class="head"><div style="flex:1;min-width:0"><h2>' + esc(it.item || it.drop) + '</h2><div class="sub">' + (it.apex ? '👑 Apex Predator · ' : 'Specimen · ') + esc(it.spec) + (it.sector ? ' · ' + esc(it.sector) : '') + '</div></div><div class="st ' + it.state + '" style="padding-top:6px">' + stLabel(it.state) + '</div></div>';
     h += '<div class="facts"><div><div class="k">TEAM</div><div class="v"><span class="dot" style="background:' + t.color + '"></span>' + esc(t.name) + '</div></div><div><div class="k">PLAYER</div><div class="v">' + esc(it.player) + '</div></div><div><div class="k">VALUE</div><div class="v">' + esc(it.pet ? it.pet.replace(/ \((auto|manual)\)$/, '') : (it.value || '—')) + '</div></div><div><div class="k">SUBMITTED</div><div class="v">' + esc(when(it)) + '</div></div></div>';
     const shownNote = (it.note || '').replace(/(^| · )Checked by [^·]+$/, '').replace(/^(reject|❌).*$/i, '');
