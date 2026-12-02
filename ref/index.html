@@ -127,7 +127,8 @@ async function load(quiet) {
   try {
     const r = await call({ action: 'list' });
     if (!r.ok) { if (r.badCode) { S.authed = false; S.err = r.error; } else flash(r.error); S.loading = false; render(); return; }
-    S.items = r.items; S.drops = r.drops; S.teams = r.teams; S.loading = false;
+    S.items = r.items; S.drops = r.drops; S.teams = r.teams; S.loading = false; S.fresh = true;
+    if (!MOCK) try { localStorage.setItem('jpRefList', JSON.stringify(r)); } catch (x) {}
     if (S.sel && !S.items.find(i => key(i) === S.sel)) S.sel = null;
     render(); thumbs();
   } catch (x) { S.loading = false; flash("Couldn't reach the drop log."); render(); }
@@ -137,9 +138,15 @@ function thumbs() {
   shown().slice(0, 25).forEach(it => getShot(it));
   const cur = selItem(); if (cur) getShot(cur);
 }
+function saveShots() { if (MOCK) return; try { const keep = {}; Object.keys(S.shots).forEach(k => { if (isUrl(S.shots[k])) keep[k] = S.shots[k]; }); localStorage.setItem('jpRefShots', JSON.stringify({ t: Date.now(), s: keep })); } catch (x) {} }
+function restore() {
+  if (MOCK) return;
+  try { const r = JSON.parse(localStorage.getItem('jpRefList') || 'null'); if (r && r.ok) { S.items = r.items; S.drops = r.drops; S.teams = r.teams; S.tz = r.tz; S.offset = r.offset; } } catch (x) {}
+  try { const c = JSON.parse(localStorage.getItem('jpRefShots') || 'null'); if (c && Date.now() - c.t < 12 * 3600e3) S.shots = c.s || {}; } catch (x) {}
+}
 async function getShot(it) {
   const k = key(it); if (S.shots[k]) return; if (!it.web || !it.msg) { S.shots[k] = 'none'; return; } S.shots[k] = 'loading';
-  try { const r = await call({ action: 'shot', team: it.team, msg: it.msg }); S.shots[k] = r.ok ? r.url : 'none'; if (!r.ok) S.shotWhy[k] = r.why || r.error || ''; }
+  try { const r = await call({ action: 'shot', team: it.team, msg: it.msg }); S.shots[k] = r.ok ? r.url : 'none'; if (!r.ok) S.shotWhy[k] = r.why || r.error || ''; else saveShots(); }
   catch (x) { S.shots[k] = 'none'; }
   render();
 }
@@ -179,7 +186,7 @@ function render() {
   const app = document.getElementById('app');
   const focus = document.activeElement && document.activeElement.id, caret = focus && document.activeElement.selectionStart;
   let h = '<header><h1>JURASSIC PARK: <b>LOCKDOWN</b></h1><span class="tag">REF STATION</span><span class="sp"></span>';
-  if (S.authed) h += '<span class="who">' + (S.name ? 'Signed in as <b style="color:#E6E8EA">' + esc(S.name) + '</b>' : 'Signed in') + '</span><button class="btn" onclick="load()">' + (S.loading ? 'LOADING…' : 'REFRESH') + '</button><button class="btn quiet" onclick="logout()">SIGN OUT</button>';
+  if (S.authed) h += '<span class="who">' + (S.name ? 'Signed in as <b style="color:#E6E8EA">' + esc(S.name) + '</b>' : 'Signed in') + '</span><button class="btn" onclick="load()">' + (S.loading ? 'UPDATING…' : 'REFRESH') + '</button><button class="btn quiet" onclick="logout()">SIGN OUT</button>';
   h += '</header>';
   if (!S.authed) {
     h += '<form class="login" onsubmit="login(event)"><div class="mono" style="font-size:11px;color:#E6E8EA">REF SIGN-IN</div><p>Enter your ref code from the event coordinator. This browser will remember it.</p>' +
@@ -190,8 +197,8 @@ function render() {
   }
   const P = pending(), list = shown();
   let it = selItem(); if (it && S.tab === 'P' && it.state !== 'P') it = null; // left the queue: don't keep showing it under Pending
-  h += '<main class="' + (it ? 'has' : '') + '"><section class="list"><div class="tabs"><button class="tab ' + (S.tab === 'P' ? 'on' : '') + '" onclick="S.tab=\'P\';render();thumbs()">PENDING<span class="n">' + P.length + '</span></button><button class="tab ' + (S.tab === 'C' ? 'on' : '') + '" onclick="S.tab=\'C\';render();thumbs()">ALL DROPS</button></div><div class="items">';
-  if (S.loading && !S.items.length) h += '<div class="empty">Loading drops…</div>';
+  h += '<main class="' + (it ? 'has' : '') + '"><section class="list"><div class="tabs"><button class="tab ' + (S.tab === 'P' ? 'on' : '') + '" onclick="S.tab=\'P\';render();thumbs()">PENDING<span class="n">' + (S.fresh || S.items.length ? P.length : '…') + '</span></button><button class="tab ' + (S.tab === 'C' ? 'on' : '') + '" onclick="S.tab=\'C\';render();thumbs()">ALL DROPS</button></div><div class="items">';
+  if (S.loading && !S.fresh && !S.items.length) h += '<div class="empty">Loading drops…</div>';
   else if (!list.length) h += '<div class="empty">' + (S.tab === 'P' ? 'Nothing waiting. 🦖<br>New submissions show up here.' : 'No drops yet.') + '</div>';
   list.forEach(x => {
     const t = teamOf(x), sh = S.shots[key(x)];
@@ -267,7 +274,7 @@ function mock(b) {
 }
 // keep tz/offset from the list call
 const _call = call; call = async function (b) { const r = await _call(b); if (b.action === 'list' && r && r.ok) { S.tz = r.tz; S.offset = r.offset; } return r; };
-if (S.code) { S.authed = true; render(); load(); } else render();
+if (S.code) { S.authed = true; restore(); render(); thumbs(); load(); } else render();
 </script>
 </body>
 </html>
