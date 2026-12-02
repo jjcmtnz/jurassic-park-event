@@ -99,7 +99,7 @@ textarea{background:var(--panel2);border:1px solid var(--line2);border-radius:7p
 const API = 'https://script.google.com/macros/s/AKfycbzQ2C27ke6OGKhaVwsYgnDCJT97MzTORTXUFKJYzartHV2bVA9BB2elBJrosPXzISyl/exec';
 const MOCK = /[?&]mock/.test(location.search);
 const REASONS = ["Screenshot doesn't show the drop", 'Wrong team', 'Already submitted', 'Not a valid drop', "Can't read the screenshot", 'Dropped before the event'];
-const S = { code: localStorage.getItem('jpRefCode') || '', name: localStorage.getItem('jpRefName') || '', authed: false, loading: false, items: [], drops: [], teams: [], tab: 'P', sel: null, mode: null, reason: '', other: '', edit: {}, busy: false, err: '', shots: {}, shotWhy: {}, zoom: null, toast: '' };
+const S = { code: localStorage.getItem('jpRefCode') || '', name: localStorage.getItem('jpRefName') || '', authed: false, loading: false, items: [], drops: [], teams: [], tab: 'P', sel: null, mode: null, reason: '', other: '', edit: {}, busy: false, err: '', shots: {}, shotWhy: {}, shotBackup: {}, zoom: null, toast: '' };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const isUrl = u => typeof u === 'string' && /^(https?:|data:)/.test(u);
 const key = it => it.team + ':' + it.row + ':' + it.fp;
@@ -140,15 +140,15 @@ function thumbs() {
 }
 // Discord image links carry their own expiry (the ex= part, about a day). Keep each one until an hour before that.
 function linkExpiry(u) { const m = /[?&]ex=([0-9a-f]+)/i.exec(u || ''); return m ? parseInt(m[1], 16) * 1000 - 3600e3 : Date.now() + 20 * 3600e3; }
-function saveShots() { if (MOCK) return; try { const keep = {}; Object.keys(S.shots).forEach(k => { if (isUrl(S.shots[k]) && linkExpiry(S.shots[k]) > Date.now()) keep[k] = S.shots[k]; }); localStorage.setItem('jpRefShots', JSON.stringify({ s: keep })); } catch (x) {} }
+function saveShots() { if (MOCK) return; try { const keep = {}; Object.keys(S.shots).forEach(k => { if (/^https?:/.test(S.shots[k] || '') && linkExpiry(S.shots[k]) > Date.now()) keep[k] = S.shots[k]; }); localStorage.setItem('jpRefShots', JSON.stringify({ s: keep })); } catch (x) {} }
 function restore() {
   if (MOCK) return;
   try { const r = JSON.parse(localStorage.getItem('jpRefList') || 'null'); if (r && r.ok) { S.items = r.items; S.drops = r.drops; S.teams = r.teams; S.tz = r.tz; S.offset = r.offset; } } catch (x) {}
   try { const c = JSON.parse(localStorage.getItem('jpRefShots') || 'null'); if (c && c.s) Object.keys(c.s).forEach(k => { if (linkExpiry(c.s[k]) > Date.now()) S.shots[k] = c.s[k]; }); } catch (x) {}
 }
 async function getShot(it) {
-  const k = key(it); if (S.shots[k]) return; if (!it.web || !it.msg) { S.shots[k] = 'none'; return; } S.shots[k] = 'loading';
-  try { const r = await call({ action: 'shot', team: it.team, msg: it.msg }); S.shots[k] = r.ok ? r.url : 'none'; if (!r.ok) S.shotWhy[k] = r.why || r.error || ''; else saveShots(); }
+  const k = key(it); if (S.shots[k]) return; if (!it.web || (!it.msg && !it.drive)) { S.shots[k] = 'none'; return; } S.shots[k] = 'loading';
+  try { const r = await call({ action: 'shot', team: it.team, msg: it.msg, drive: it.drive || '' }); if (r.ok && r.backup) S.shotBackup[k] = true; S.shots[k] = r.ok ? r.url : 'none'; if (!r.ok) S.shotWhy[k] = r.why || r.error || ''; else saveShots(); }
   catch (x) { S.shots[k] = 'none'; }
   render();
 }
@@ -201,7 +201,7 @@ function render() {
   let it = selItem(); if (it && S.tab === 'P' && it.state !== 'P') it = null; // left the queue: don't keep showing it under Pending
   h += '<main class="' + (it ? 'has' : '') + '"><section class="list"><div class="tabs"><button class="tab ' + (S.tab === 'P' ? 'on' : '') + '" onclick="S.tab=\'P\';render();thumbs()">PENDING<span class="n">' + (S.fresh || S.items.length ? P.length : '…') + '</span></button><button class="tab ' + (S.tab === 'C' ? 'on' : '') + '" onclick="S.tab=\'C\';render();thumbs()">ALL DROPS</button></div><div class="items">';
   if (S.loading && !S.fresh && !S.items.length) h += '<div class="empty">Loading drops…</div>';
-  else if (!list.length) h += '<div class="empty">' + (S.tab === 'P' ? 'Nothing waiting. 🦖<br>New submissions show up here.' : 'No drops yet.') + '</div>';
+  else if (!list.length) h += '<div class="empty">' + (S.tab === 'P' ? 'None' : 'No drops yet.') + '</div>';
   list.forEach(x => {
     const t = teamOf(x), sh = S.shots[key(x)];
     h += '<button class="it ' + (key(x) === S.sel ? 'on' : '') + '" onclick="pick(\'' + key(x) + '\')"><span class="th" style="' + (isUrl(sh) ? 'background-image:url(&quot;' + esc(sh) + '&quot;)' : '') + '"></span><span class="mid"><div class="t1">' + esc(x.item || x.drop) + '</div><div class="t2"><span class="dot" style="background:' + t.color + '"></span>' + esc(t.name) + ' · ' + esc(x.player) + '</div></span><span style="text-align:right"><div class="st ' + x.state + '">' + (x.state === 'P' ? esc(ago(x)) : stLabel(x.state).split(' ·')[0]) + '</div></span></button>';
@@ -212,6 +212,7 @@ function render() {
     const t = teamOf(it), sh = S.shots[key(it)];
     h += '<button class="btn quiet back" onclick="S.sel=null;render()">← ALL DROPS</button>';
     h += isUrl(sh) ? '<img class="shot" referrerpolicy="no-referrer" src="' + esc(sh) + '" alt="Screenshot" onerror="S.shots[\'' + key(it) + '\']=\'none\';S.shotWhy[\'' + key(it) + '\']=\'The image link wouldn\\\'t load.\';render()" onclick="S.zoom=\'' + esc(sh) + '\';render()">' : '<div class="shotph">' + (!it.web ? 'NO SCREENSHOT · ENTERED ON THE SHEET' : sh === 'none' ? 'SCREENSHOT NOT FOUND' + (S.shotWhy[key(it)] ? '<span style="display:block;margin-top:8px;font-family:IBM Plex Sans,sans-serif;letter-spacing:0;font-size:12px;color:#8C9298">' + esc(S.shotWhy[key(it)]) + ' <button class="btn quiet" style="padding:2px 6px" onclick="delete S.shots[\'' + key(it) + '\'];getShot(selItem())">TRY AGAIN</button></span>' : '') : 'LOADING SCREENSHOT…') + '</div>';
+    if (it.drive || S.shotBackup[key(it)]) h += '<div style="margin-top:6px;font-size:11.5px;color:#8C9298;display:flex;gap:10px;justify-content:flex-end">' + (S.shotBackup[key(it)] ? '<span>Showing the Drive backup (the Discord post is gone)</span>' : '') + (it.drive ? '<a href="https://drive.google.com/file/d/' + esc(it.drive) + '/view" target="_blank" rel="noopener" style="color:#8C9298">Drive backup ↗</a>' : '') + '</div>';
     h += '<div class="head"><div style="flex:1;min-width:0"><h2>' + esc(it.item || it.drop) + '</h2><div class="sub">' + (it.apex ? '👑 Apex Predator · ' : 'Specimen · ') + esc(it.spec) + (it.sector ? ' · ' + esc(it.sector) : '') + '</div></div><div class="st ' + it.state + '" style="padding-top:6px">' + stLabel(it.state) + '</div></div>';
     h += '<div class="facts"><div><div class="k">TEAM</div><div class="v"><span class="dot" style="background:' + t.color + '"></span>' + esc(t.name) + '</div></div><div><div class="k">PLAYER</div><div class="v">' + esc(it.player) + '</div></div><div><div class="k">VALUE</div><div class="v">' + valueCell(it) + '</div></div><div><div class="k">SUBMITTED</div><div class="v">' + esc(when(it)) + '</div></div></div>';
     const shownNote = (it.note || '').replace(/(^| · )Checked by [^·]+$/, '').replace(/^(reject|❌).*$/i, '');
