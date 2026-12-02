@@ -50,7 +50,7 @@ main{display:grid;grid-template-columns:380px 1fr;min-height:calc(100vh - 62px)}
 .it .mid{flex:1;min-width:0}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .st{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;white-space:nowrap}
-.st.A,.st.L{color:var(--green)}.st.X{color:var(--red)}.st.R{color:var(--dim)}.st.P{color:var(--gold)}
+.st.A,.st.L{color:var(--green)}.st.X{color:var(--red)}.st.R,.st.U{color:var(--dim)}.st.P{color:var(--gold)}
 .empty{padding:40px 22px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
 .detail{padding:22px 26px 40px;min-width:0}
 .shot{display:block;width:100%;max-height:58vh;object-fit:contain;background:#0E1012;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
@@ -74,7 +74,9 @@ main{display:grid;grid-template-columns:380px 1fr;min-height:calc(100vh - 62px)}
 .banner{margin-top:14px;padding:10px 12px;border-radius:8px;font-size:13px}
 .banner.A,.banner.L{background:#2FD07A14;border:1px solid #2FD07A55;color:#BFF3D6}
 .banner.X{background:#E8705A14;border:1px solid #E8705A55;color:#F6CFC6}
-.banner.R{background:#80848E14;border:1px solid #80848E55;color:var(--soft)}
+.banner.R,.banner.U{background:#80848E14;border:1px solid #80848E55;color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border-radius:8px;padding:7px 12px;cursor:pointer;font-size:12.5px;background:var(--panel2);border:1px solid var(--line2);color:var(--soft)}.seg button.on{background:#F0B43C1F;border-color:var(--gold);color:#fff}
+textarea{background:var(--panel2);border:1px solid var(--line2);border-radius:7px;padding:9px 11px;color:var(--text);font:inherit;font-size:13.5px;outline:none;width:100%;resize:vertical;min-height:54px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1C2023;border:1px solid var(--line2);border-radius:9px;padding:10px 16px;font-size:13px;box-shadow:0 10px 30px #0008;z-index:20}
 .zoom{position:fixed;inset:0;background:#000E;display:flex;align-items:center;justify-content:center;z-index:30;cursor:zoom-out;padding:20px}
 .zoom img{max-width:100%;max-height:100%}
@@ -100,7 +102,7 @@ const REASONS = ["Screenshot doesn't show the drop", 'Wrong team', 'Already subm
 const S = { code: localStorage.getItem('jpRefCode') || '', name: localStorage.getItem('jpRefName') || '', authed: false, loading: false, items: [], drops: [], teams: [], tab: 'P', sel: null, mode: null, reason: '', other: '', edit: {}, busy: false, err: '', shots: {}, zoom: null, toast: '' };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const isUrl = u => typeof u === 'string' && /^(https?:|data:)/.test(u);
-const key = it => it.team + ':' + it.msg;
+const key = it => it.team + ':' + it.row + ':' + it.fp;
 
 async function call(body) {
   if (MOCK) return mock(body);
@@ -136,7 +138,7 @@ function thumbs() {
   const cur = selItem(); if (cur) getShot(cur);
 }
 async function getShot(it) {
-  const k = key(it); if (S.shots[k]) return; S.shots[k] = 'loading';
+  const k = key(it); if (S.shots[k]) return; if (!it.web || !it.msg) { S.shots[k] = 'none'; return; } S.shots[k] = 'loading';
   try { const r = await call({ action: 'shot', team: it.team, msg: it.msg }); S.shots[k] = r.ok ? r.url : 'none'; }
   catch (x) { S.shots[k] = 'none'; }
   render();
@@ -144,6 +146,7 @@ async function getShot(it) {
 
 const pending = () => S.items.filter(i => i.state === 'P');
 const checked = () => S.items.filter(i => i.state !== 'P').slice().reverse();
+const checkedBy = it => { const m = (it.note || '').match(/Checked by ([^·]+)$/); return m ? m[1].trim() : ''; };
 const shown = () => S.tab === 'P' ? pending() : checked();
 const selItem = () => S.items.find(i => key(i) === S.sel);
 const teamOf = it => S.teams[it.team - 1] || { name: 'Team ' + it.team, color: '#80848E' };
@@ -155,19 +158,19 @@ async function act(op, extra) {
   const was = it.state, next = pending().filter(i => key(i) !== key(it))[0];
   S.busy = true; render();
   try {
-    const r = await call({ action: 'act', op: op, team: it.team, row: it.row, msg: it.msg, ...(extra || {}) });
+    const r = await call({ action: 'act', op: op, team: it.team, row: it.row, fp: it.fp, ...(extra || {}) });
     S.busy = false;
     if (!r.ok) { flash(r.error); if (r.stale || r.badCode) load(true); render(); return; }
-    flash(op === 'approve' ? '✅ Approved · Discord updated' : op === 'reject' ? '❌ Rejected · Discord updated' : op === 'undo' ? '↩ Back to pending' : '✏️ Saved · Discord updated');
+    flash({ approve: '✅ Approved', reject: '❌ Rejected', undo: '↩ Back to pending', delete: '🗑️ Deleted', edit: '✏️ Saved' }[op] + ' · Discord updated');
     S.mode = null;
-    if (was === 'P' && (op === 'approve' || op === 'reject') && next) S.sel = key(next);
+    if (was === 'P' && (op === 'approve' || op === 'reject' || op === 'delete') && next) S.sel = key(next); else if (op === 'delete' || op === 'edit') S.sel = null;
     await load(true);
   } catch (x) { S.busy = false; flash("Couldn't reach the drop log. Nothing was changed."); render(); }
 }
 
 function flash(t) { S.toast = t; render(); clearTimeout(flash.t); flash.t = setTimeout(() => { S.toast = ''; render(); }, 3200); }
 
-function stLabel(s) { return { P: 'PENDING', A: 'APPROVED', L: 'APPROVED · PET LOCK', X: 'REJECTED', R: 'REMOVED' }[s] || s; }
+function stLabel(s) { return { P: 'PENDING', A: 'APPROVED', L: 'APPROVED · PET LOCK', X: 'REJECTED', R: 'REMOVED', U: 'NOT POSTED' }[s] || s; }
 function when(it) { if (!it.unix) return it.time || ''; const d = new Date(it.unix * 1000); return d.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
 function ago(it) { if (!it.unix) return ''; const m = Math.round((Date.now() / 1000 - it.unix) / 60); return m < 1 ? 'just now' : m < 60 ? m + 'm ago' : m < 1440 ? Math.round(m / 60) + 'h ago' : Math.round(m / 1440) + 'd ago'; }
 function localInput(it) { if (!it.unix) return ''; const d = new Date(it.unix * 1000 + (S.offset || 0) * 3600000); return d.toISOString().slice(0, 16); }
@@ -186,9 +189,9 @@ function render() {
     app.innerHTML = h; return;
   }
   const P = pending(), list = shown(), it = selItem();
-  h += '<main class="' + (it ? 'has' : '') + '"><section class="list"><div class="tabs"><button class="tab ' + (S.tab === 'P' ? 'on' : '') + '" onclick="S.tab=\'P\';render();thumbs()">PENDING<span class="n">' + P.length + '</span></button><button class="tab ' + (S.tab === 'C' ? 'on' : '') + '" onclick="S.tab=\'C\';render();thumbs()">CHECKED</button></div><div class="items">';
+  h += '<main class="' + (it ? 'has' : '') + '"><section class="list"><div class="tabs"><button class="tab ' + (S.tab === 'P' ? 'on' : '') + '" onclick="S.tab=\'P\';render();thumbs()">PENDING<span class="n">' + P.length + '</span></button><button class="tab ' + (S.tab === 'C' ? 'on' : '') + '" onclick="S.tab=\'C\';render();thumbs()">ALL DROPS</button></div><div class="items">';
   if (S.loading && !S.items.length) h += '<div class="empty">Loading drops…</div>';
-  else if (!list.length) h += '<div class="empty">' + (S.tab === 'P' ? 'Nothing waiting. 🦖<br>New submissions show up here.' : 'Nothing checked yet.') + '</div>';
+  else if (!list.length) h += '<div class="empty">' + (S.tab === 'P' ? 'Nothing waiting. 🦖<br>New submissions show up here.' : 'No drops yet.') + '</div>';
   list.forEach(x => {
     const t = teamOf(x), sh = S.shots[key(x)];
     h += '<button class="it ' + (key(x) === S.sel ? 'on' : '') + '" onclick="pick(\'' + key(x) + '\')"><span class="th" style="' + (isUrl(sh) ? 'background-image:url(&quot;' + esc(sh) + '&quot;)' : '') + '"></span><span class="mid"><div class="t1">' + esc(x.item || x.drop) + '</div><div class="t2"><span class="dot" style="background:' + t.color + '"></span>' + esc(t.name) + ' · ' + esc(x.player) + '</div></span><span style="text-align:right"><div class="st ' + x.state + '">' + (x.state === 'P' ? esc(ago(x)) : stLabel(x.state).split(' ·')[0]) + '</div></span></button>';
@@ -198,26 +201,35 @@ function render() {
   else {
     const t = teamOf(it), sh = S.shots[key(it)];
     h += '<button class="btn quiet back" onclick="S.sel=null;render()">← ALL DROPS</button>';
-    h += isUrl(sh) ? '<img class="shot" src="' + esc(sh) + '" alt="Screenshot" onclick="S.zoom=\'' + esc(sh) + '\';render()">' : '<div class="shotph">' + (sh === 'none' ? 'SCREENSHOT NOT FOUND' : 'LOADING SCREENSHOT…') + '</div>';
+    h += isUrl(sh) ? '<img class="shot" src="' + esc(sh) + '" alt="Screenshot" onclick="S.zoom=\'' + esc(sh) + '\';render()">' : '<div class="shotph">' + (!it.web ? 'NO SCREENSHOT · ENTERED ON THE SHEET' : sh === 'none' ? 'SCREENSHOT NOT FOUND' : 'LOADING SCREENSHOT…') + '</div>';
     h += '<div class="head"><div style="flex:1;min-width:0"><h2>' + esc(it.item || it.drop) + '</h2><div class="sub">' + (it.apex ? '👑 Apex Predator · ' : 'Specimen · ') + esc(it.spec) + (it.sector ? ' · ' + esc(it.sector) : '') + '</div></div><div class="st ' + it.state + '" style="padding-top:6px">' + stLabel(it.state) + '</div></div>';
     h += '<div class="facts"><div><div class="k">TEAM</div><div class="v"><span class="dot" style="background:' + t.color + '"></span>' + esc(t.name) + '</div></div><div><div class="k">PLAYER</div><div class="v">' + esc(it.player) + '</div></div><div><div class="k">VALUE</div><div class="v">' + esc(it.pet ? it.pet.replace(/ \((auto|manual)\)$/, '') : (it.value || '—')) + '</div></div><div><div class="k">SUBMITTED</div><div class="v">' + esc(when(it)) + '</div></div></div>';
-    if (it.note) h += '<div style="margin-top:10px;font-size:12.5px;color:#8C9298">Notes: ' + esc(it.note) + '</div>';
-    if (it.state !== 'P') h += '<div class="banner ' + it.state + '">' + ({ A: '✅ Approved. It counts and the Discord post says so.', L: '🔒 Approved as a Pet Lock.', X: '❌ Rejected. The Discord post says Not counted.', R: '🗑️ Removed from the sheet.' }[it.state] || '') + '</div>';
+    const shownNote = (it.note || '').replace(/(^| · )Checked by [^·]+$/, '').replace(/^(reject|❌).*$/i, '');
+    if (shownNote) h += '<div style="margin-top:10px;font-size:12.5px;color:#8C9298">Notes: ' + esc(shownNote) + '</div>';
+    if (it.state !== 'P') { const by = checkedBy(it), why = (it.note || '').replace(/^(reject(ed)?|❌)\s*[:\-–·]?\s*/i, ''); h += '<div class="banner ' + it.state + '">' + ({ A: '✅ Approved' + (by ? ' by ' + esc(by) : ''), L: '🔒 Approved as a Pet Lock' + (by ? ' by ' + esc(by) : ''), X: '❌ Rejected' + (why ? ' · ' + esc(why) : ''), R: '🗑️ Removed', U: 'Not posted yet' }[it.state] || '') + '</div>'; }
     if (S.mode === 'reject') {
       h += '<div class="box"><div class="mono" style="font-size:10.5px;color:#E8705A">WHY ISN\'T IT COUNTED?</div><div style="font-size:12px;color:#8C9298;margin:6px 0 12px">The reason shows on the Discord post.</div><div class="chips">' + REASONS.map((r, i) => '<button class="chip ' + (S.reason === r ? 'on' : '') + '" onclick="S.reason=REASONS[' + i + '];S.other=\'\';render()">' + esc(r) + '</button>').join('') + '</div><input id="other" style="margin-top:10px" placeholder="Or type a reason" value="' + esc(S.other) + '" oninput="S.other=this.value;S.reason=\'\';render()"><div class="acts"><button class="btn red" ' + (S.busy || !(S.reason || S.other.trim()) ? 'disabled' : '') + ' onclick="act(\'reject\',{reason:S.reason||S.other})">' + (S.busy ? 'SAVING…' : 'REJECT DROP') + '</button><button class="btn quiet" onclick="S.mode=null;render()">CANCEL</button></div></div>';
     } else if (S.mode === 'edit') {
       const E = S.edit, q = (E.q || '').toLowerCase().split(/\s+/).filter(Boolean), hits = q.length ? S.drops.filter(x => q.every(w => x.toLowerCase().includes(w))).slice(0, 8) : [];
-      h += '<div class="box"><div class="mono" style="font-size:10.5px;color:#F0B43C">EDIT DROP</div><label class="f" for="ep">PLAYER</label><input id="ep" value="' + esc(E.player) + '" oninput="S.edit.player=this.value">' +
+      h += '<div class="box"><div class="mono" style="font-size:10.5px;color:#F0B43C">EDIT DROP</div><label class="f">TEAM</label><div class="seg">' + S.teams.map((tm, k) => '<button class="' + (E.team === k + 1 ? 'on' : '') + '" onclick="S.edit.team=' + (k + 1) + ';render()"><span class="dot" style="background:' + tm.color + '"></span>' + esc(tm.name) + '</button>').join('') + '</div>' + (E.team !== it.team ? '<div style="font-size:12px;color:#8C9298;margin-top:6px">Moves it to ' + esc(teamOf({ team: E.team }).name) + '\'s tab and channel. The old post will say where it went.</div>' : '') + '<label class="f" for="ep">PLAYER</label><input id="ep" value="' + esc(E.player) + '" oninput="S.edit.player=this.value">' +
         '<label class="f" for="eq">DROP</label><div style="font-size:13px;margin-bottom:6px">' + esc(E.drop) + '</div><input id="eq" placeholder="Search to change it" value="' + esc(E.q || '') + '" oninput="S.edit.q=this.value;render()">' +
         (hits.length ? '<div class="hits">' + hits.map(x => '<button onclick="S.edit.drop=decodeURIComponent(\'' + encodeURIComponent(x).replace(/'/g, '%27') + '\');S.edit.q=\'\';render()"><span>' + esc(x.split(' · ').slice(1).join(' · ')) + '</span><span>' + esc(x.split(' · ')[0]) + '</span></button>').join('') + '</div>' : '') +
         '<label class="f" for="et">DROP TIME (' + esc(S.tz || 'event time') + ')</label><input id="et" type="datetime-local" value="' + esc(E.time) + '" oninput="S.edit.time=this.value">' +
-        '<div class="acts"><button class="btn gold" ' + (S.busy ? 'disabled' : '') + ' onclick="act(\'edit\',{player:S.edit.player,drop:S.edit.drop,time:S.edit.time})">' + (S.busy ? 'SAVING…' : 'SAVE CHANGES') + '</button><button class="btn quiet" onclick="S.mode=null;render()">CANCEL</button></div></div>';
+        (it.isPet ? '<label class="f">PET LOCK</label><div class="seg">' + [['auto', 'Automatic'], ['lock', 'Pet Lock · no GP'], ['nolock', 'No Lock · counts GP']].map(([k, l]) => '<button class="' + (E.pet === k ? 'on' : '') + '" onclick="S.edit.pet=\'' + k + '\';render()">' + l + '</button>').join('') + '</div><div style="font-size:12px;color:#8C9298;margin-top:6px">Automatic uses a lock if the team has one left and nobody locked this specimen first.</div>' : '') +
+        '<label class="f" for="en">NOTES</label><textarea id="en" oninput="S.edit.note=this.value">' + esc(E.note) + '</textarea>' +
+        '<div class="acts"><button class="btn gold" ' + (S.busy ? 'disabled' : '') + ' onclick="act(\'edit\',{player:S.edit.player,drop:S.edit.drop,time:S.edit.time,pet:it.isPet?S.edit.pet:null,note:S.edit.note,toTeam:S.edit.team})">' + (S.busy ? 'SAVING…' : 'SAVE CHANGES') + '</button><button class="btn quiet" onclick="S.mode=null;render()">CANCEL</button></div></div>';
     } else {
-      h += '<div class="acts">';
-      if (it.state === 'P') h += '<button class="btn green" ' + (S.busy ? 'disabled' : '') + ' onclick="act(\'approve\')">' + (S.busy ? 'SAVING…' : '✓ APPROVE') + '</button><button class="btn red" onclick="S.mode=\'reject\';render()">✕ REJECT</button>';
-      else if (it.state !== 'R') h += '<button class="btn" ' + (S.busy ? 'disabled' : '') + ' onclick="act(\'undo\')">↩ BACK TO PENDING</button>';
-      if (it.state !== 'R') h += '<button class="btn" onclick="startEdit()">✏️ EDIT</button>';
-      h += '</div>';
+      const dis = S.busy ? 'disabled' : '';
+      if (S.mode === 'delete') {
+        h += '<div class="box"><div class="mono" style="font-size:10.5px;color:#E8705A">DELETE THIS DROP?</div><div style="font-size:12.5px;color:#8C9298;margin:6px 0 4px">It comes off ' + esc(teamOf(it).name) + '\'s tab and stops counting. Its Discord post changes to Removed.</div><div class="acts"><button class="btn red" ' + dis + ' onclick="act(\'delete\')">' + (S.busy ? 'DELETING…' : 'DELETE DROP') + '</button><button class="btn quiet" onclick="S.mode=null;render()">CANCEL</button></div></div>';
+      } else {
+        h += '<div class="acts">';
+        if (it.state === 'P' || it.state === 'X' || it.state === 'U') h += '<button class="btn green" ' + dis + ' onclick="act(\'approve\')">' + (S.busy ? 'SAVING…' : it.state === 'U' ? '✓ POST IT' : '✓ APPROVE') + '</button>';
+        if (it.state === 'P' || it.state === 'A' || it.state === 'L') h += '<button class="btn red" onclick="S.mode=\'reject\';render()">✕ REJECT</button>';
+        if (it.state === 'A' || it.state === 'L' || (it.state === 'X' && it.web)) h += '<button class="btn" ' + dis + ' onclick="act(\'undo\')">' + (it.web ? '↩ BACK TO PENDING' : '↩ UNPOST') + '</button>';
+        if (it.state !== 'R') h += '<button class="btn" onclick="startEdit()">✏️ EDIT</button><button class="btn quiet" style="color:#E8705A" onclick="S.mode=\'delete\';render()">🗑️ DELETE</button>';
+        h += '</div>';
+      }
     }
   }
   h += '</section></main>';
@@ -226,7 +238,7 @@ function render() {
   app.innerHTML = h;
   if (focus) { const el = document.getElementById(focus); if (el) { el.focus(); try { el.setSelectionRange(caret, caret); } catch (x) {} } }
 }
-function startEdit() { const it = selItem(); S.edit = { player: it.player, drop: it.drop, q: '', time: localInput(it) }; S.mode = 'edit'; render(); }
+function startEdit() { const it = selItem(); const pt = it.pet || ''; S.edit = { team: it.team, player: it.player, drop: it.drop, q: '', time: localInput(it), note: (it.note || '').replace(/(^| · )Checked by [^·]+$/, ''), pet: /\(manual\)$/.test(pt) ? (/^Pet Lock/.test(pt) ? 'lock' : 'nolock') : 'auto' }; S.mode = 'edit'; render(); }
 function logout() { localStorage.removeItem('jpRefCode'); S.code = ''; S.authed = false; S.items = []; render(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (S.zoom) S.zoom = null; else if (S.mode) S.mode = null; render(); } });
 setInterval(() => { if (S.authed && !S.busy && !S.mode && document.visibilityState === 'visible') load(true); }, 60000);
@@ -234,7 +246,7 @@ setInterval(() => { if (S.authed && !S.busy && !S.mode && document.visibilitySta
 /* Preview data for ?mock — nothing is sent anywhere. */
 function mock(b) {
   if (!mock.items) {
-    const now = Date.now() / 1000, mk = (t, p, d, spec, sector, val, mins, st, extra) => ({ team: t, row: 2, msg: String(1e17 + Math.floor(Math.random() * 1e15)), player: p, drop: d, spec: spec, item: d.split(' · ')[1], sector: sector, value: val, pet: '', note: '', apex: false, unix: Math.round(now - mins * 60), state: st, ...(extra || {}) });
+    const now = Date.now() / 1000, mk = (t, p, d, spec, sector, val, mins, st, extra) => ({ team: t, row: 2, fp: Math.random().toString(36).slice(2), web: true, isPet: false, msg: String(1e17 + Math.floor(Math.random() * 1e15)), player: p, drop: d, spec: spec, item: d.split(' · ')[1], sector: sector, value: val, pet: '', note: '', apex: false, unix: Math.round(now - mins * 60), state: st, ...(extra || {}) });
     mock.items = [mk(4, 'Player 50', 'Vorkath · Draconic visage', 'Vorkath', 'Sauropod Swamp', '6.1m', 400, 'A'), mk(1, 'Player 3', 'Zulrah · Tanzanite fang', 'Zulrah', 'Panthalassic Ocean', '1.8m', 300, 'X', { note: "Reject: Screenshot doesn't show the drop" }),
       mk(2, 'Player 18', 'Alchemical Hydra · Hydra leather', 'Alchemical Hydra', 'Theropod Wasteland', '9.8m', 42, 'P', { apex: true }), mk(5, 'Player 71', 'Cerberus · Primordial crystal', 'Cerberus', 'Raptor Pen', '28.4m', 17, 'P'), mk(3, 'Player 40', 'Scorpia · Odium shard 3', 'Scorpia', 'Aviary', '255k', 6, 'P', { note: 'Not on the roster' })];
   }
@@ -243,7 +255,7 @@ function mock(b) {
     if (b.action === 'check') res({ ok: true, name: 'Disco Horse' });
     else if (b.action === 'list') res({ ok: true, items: mock.items, drops: ['Alchemical Hydra · Hydra leather', 'Alchemical Hydra · Hydra tail', 'Cerberus · Primordial crystal', 'Scorpia · Odium shard 3', 'Vorkath · Draconic visage', 'Zulrah · Tanzanite fang'], tz: 'UTC-5', offset: -5, teams: [{ name: 'Team 1', color: '#CB4928' }, { name: 'Team 2', color: '#4960DF' }, { name: 'Team 3', color: '#7DD8DC' }, { name: 'Team 4', color: '#DDC543' }, { name: 'Team 5', color: '#9F3B80' }] });
     else if (b.action === 'shot') res({ ok: true, url: svg(['#5A8C46', '#8C5A46', '#466E8C'][b.msg.length % 3]) });
-    else if (b.action === 'act') { const it = mock.items.find(i => i.msg === b.msg); it.state = { approve: 'A', reject: 'X', undo: 'P' }[b.op] || it.state; res({ ok: true }); }
+    else if (b.action === 'act') { const it = mock.items.find(i => i.fp === b.fp); if (b.op === 'delete') mock.items = mock.items.filter(i => i !== it); else it.state = { approve: 'A', reject: 'X', undo: 'P' }[b.op] || it.state; res({ ok: true }); }
   }, 150));
 }
 // keep tz/offset from the list call
