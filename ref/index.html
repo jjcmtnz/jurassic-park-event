@@ -59,7 +59,7 @@ main{display:grid;grid-template-columns:380px 1fr;min-height:calc(100vh - 62px)}
 .head h2{margin:0;font-size:20px;font-weight:600}
 .head .sub{color:var(--muted);font-size:13px;margin-top:4px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
-.facts div{background:var(--panel);padding:10px 12px}
+.facts > div{background:var(--panel);padding:10px 12px}
 .facts .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted)}
 .facts .v{font-size:13.5px;margin-top:4px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -204,7 +204,7 @@ function render() {
     h += '<button class="btn quiet back" onclick="S.sel=null;render()">← ALL DROPS</button>';
     h += isUrl(sh) ? '<img class="shot" referrerpolicy="no-referrer" src="' + esc(sh) + '" alt="Screenshot" onerror="S.shots[\'' + key(it) + '\']=\'none\';S.shotWhy[\'' + key(it) + '\']=\'The image link wouldn\\\'t load.\';render()" onclick="S.zoom=\'' + esc(sh) + '\';render()">' : '<div class="shotph">' + (!it.web ? 'NO SCREENSHOT · ENTERED ON THE SHEET' : sh === 'none' ? 'SCREENSHOT NOT FOUND' + (S.shotWhy[key(it)] ? '<span style="display:block;margin-top:8px;font-family:IBM Plex Sans,sans-serif;letter-spacing:0;font-size:12px;color:#8C9298">' + esc(S.shotWhy[key(it)]) + ' <button class="btn quiet" style="padding:2px 6px" onclick="delete S.shots[\'' + key(it) + '\'];getShot(selItem())">TRY AGAIN</button></span>' : '') : 'LOADING SCREENSHOT…') + '</div>';
     h += '<div class="head"><div style="flex:1;min-width:0"><h2>' + esc(it.item || it.drop) + '</h2><div class="sub">' + (it.apex ? '👑 Apex Predator · ' : 'Specimen · ') + esc(it.spec) + (it.sector ? ' · ' + esc(it.sector) : '') + '</div></div><div class="st ' + it.state + '" style="padding-top:6px">' + stLabel(it.state) + '</div></div>';
-    h += '<div class="facts"><div><div class="k">TEAM</div><div class="v"><span class="dot" style="background:' + t.color + '"></span>' + esc(t.name) + '</div></div><div><div class="k">PLAYER</div><div class="v">' + esc(it.player) + '</div></div><div><div class="k">VALUE</div><div class="v">' + esc(it.pet ? it.pet.replace(/ \((auto|manual)\)$/, '') : (it.value || '—')) + '</div></div><div><div class="k">SUBMITTED</div><div class="v">' + esc(when(it)) + '</div></div></div>';
+    h += '<div class="facts"><div><div class="k">TEAM</div><div class="v"><span class="dot" style="background:' + t.color + '"></span>' + esc(t.name) + '</div></div><div><div class="k">PLAYER</div><div class="v">' + esc(it.player) + '</div></div><div><div class="k">VALUE</div><div class="v">' + valueCell(it) + '</div></div><div><div class="k">SUBMITTED</div><div class="v">' + esc(when(it)) + '</div></div></div>';
     const shownNote = (it.note || '').replace(/(^| · )Checked by [^·]+$/, '').replace(/^(reject|❌).*$/i, '');
     if (shownNote) h += '<div style="margin-top:10px;font-size:12.5px;color:#8C9298">Notes: ' + esc(shownNote) + '</div>';
     if (it.state !== 'P') { const by = checkedBy(it), why = (it.note || '').replace(/^(reject(ed)?|❌)\s*[:\-–·]?\s*/i, ''); h += '<div class="banner ' + it.state + '">' + ({ A: '✅ Approved' + (by ? ' by ' + esc(by) : ''), L: '🔒 Approved as a Pet Lock' + (by ? ' by ' + esc(by) : ''), X: '❌ Rejected' + (why ? ' · ' + esc(why) : ''), R: '🗑️ Removed', U: 'Not posted yet' }[it.state] || '') + '</div>'; }
@@ -239,6 +239,12 @@ function render() {
   app.innerHTML = h;
   if (focus) { const el = document.getElementById(focus); if (el) { el.focus(); try { el.setSelectionRange(caret, caret); } catch (x) {} } }
 }
+function gp(n) { n = +n || 0; return n >= 1e9 ? (Math.round(n / 1e7) / 100) + 'b' : n >= 1e6 ? (Math.round(n / 1e5) / 10) + 'm' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n); }
+function valueCell(it) {
+  if (it.pet) return esc(it.pet.replace(/ \((auto|manual)\)$/, ''));
+  if (it.cap && it.raw > it.cap) return '<div style="display:flex;align-items:center;gap:8px"><span style="color:#F0B43C;font-weight:600">' + gp(it.cap) + '</span><span class="mono" style="font-size:9px;color:#121416;background:#F0B43C;border-radius:3px;padding:1px 5px">CAPPED</span></div><div style="font-size:11.5px;color:#8C9298;margin-top:3px">Item is worth ' + gp(it.raw) + '. Counts as the ' + gp(it.cap) + ' cap.</div>';
+  return esc(it.value || '—');
+}
 function startEdit() { const it = selItem(); const pt = it.pet || ''; S.edit = { team: it.team, player: it.player, drop: it.drop, q: '', time: localInput(it), note: (it.note || '').replace(/(^| · )Checked by [^·]+$/, ''), pet: /\(manual\)$/.test(pt) ? (/^Pet Lock/.test(pt) ? 'lock' : 'nolock') : 'auto' }; S.mode = 'edit'; render(); }
 function logout() { localStorage.removeItem('jpRefCode'); S.code = ''; S.authed = false; S.items = []; render(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (S.zoom) S.zoom = null; else if (S.mode) S.mode = null; render(); } });
@@ -249,7 +255,7 @@ function mock(b) {
   if (!mock.items) {
     const now = Date.now() / 1000, mk = (t, p, d, spec, sector, val, mins, st, extra) => ({ team: t, row: 2, fp: Math.random().toString(36).slice(2), web: true, isPet: false, msg: String(1e17 + Math.floor(Math.random() * 1e15)), player: p, drop: d, spec: spec, item: d.split(' · ')[1], sector: sector, value: val, pet: '', note: '', apex: false, unix: Math.round(now - mins * 60), state: st, ...(extra || {}) });
     mock.items = [mk(4, 'Player 50', 'Vorkath · Draconic visage', 'Vorkath', 'Sauropod Swamp', '6.1m', 400, 'A'), mk(1, 'Player 3', 'Zulrah · Tanzanite fang', 'Zulrah', 'Panthalassic Ocean', '1.8m', 300, 'X', { note: "Reject: Screenshot doesn't show the drop" }),
-      mk(2, 'Player 18', 'Alchemical Hydra · Hydra leather', 'Alchemical Hydra', 'Theropod Wasteland', '9.8m', 42, 'P', { apex: true }), mk(5, 'Player 71', 'Cerberus · Primordial crystal', 'Cerberus', 'Raptor Pen', '28.4m', 17, 'P'), mk(3, 'Player 40', 'Scorpia · Odium shard 3', 'Scorpia', 'Aviary', '255k', 6, 'P', { note: 'Not on the roster' })];
+      mk(2, 'Player 18', 'Alchemical Hydra · Hydra leather', 'Alchemical Hydra', 'Theropod Wasteland', '9.8m', 42, 'P', { apex: true }), mk(5, 'Player 71', 'Doom of Mokhaiotl · Avernic treads', 'Doom of Mokhaiotl', 'Raptor Pen', '2244.2m', 17, 'P', { raw: 2244200000, cap: 500000000 }), mk(3, 'Player 40', 'Scorpia · Odium shard 3', 'Scorpia', 'Aviary', '255k', 6, 'P', { note: 'Not on the roster' })];
   }
   const svg = c => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520"><rect width="900" height="520" fill="#3E3529"/><rect y="380" width="900" height="140" fill="#1E1A14"/><circle cx="450" cy="190" r="70" fill="' + c + '"/><text x="14" y="410" fill="#FF3030" font-family="monospace" font-size="16">Valuable drop: example item</text><text x="14" y="440" fill="#DCDCC8" font-family="monospace" font-size="16">Placeholder screenshot</text></svg>');
   return new Promise(res => setTimeout(() => {
