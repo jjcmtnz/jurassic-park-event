@@ -138,11 +138,13 @@ function thumbs() {
   shown().slice(0, 25).forEach(it => getShot(it));
   const cur = selItem(); if (cur) getShot(cur);
 }
-function saveShots() { if (MOCK) return; try { const keep = {}; Object.keys(S.shots).forEach(k => { if (isUrl(S.shots[k])) keep[k] = S.shots[k]; }); localStorage.setItem('jpRefShots', JSON.stringify({ t: Date.now(), s: keep })); } catch (x) {} }
+// Discord image links carry their own expiry (the ex= part, about a day). Keep each one until an hour before that.
+function linkExpiry(u) { const m = /[?&]ex=([0-9a-f]+)/i.exec(u || ''); return m ? parseInt(m[1], 16) * 1000 - 3600e3 : Date.now() + 20 * 3600e3; }
+function saveShots() { if (MOCK) return; try { const keep = {}; Object.keys(S.shots).forEach(k => { if (isUrl(S.shots[k]) && linkExpiry(S.shots[k]) > Date.now()) keep[k] = S.shots[k]; }); localStorage.setItem('jpRefShots', JSON.stringify({ s: keep })); } catch (x) {} }
 function restore() {
   if (MOCK) return;
   try { const r = JSON.parse(localStorage.getItem('jpRefList') || 'null'); if (r && r.ok) { S.items = r.items; S.drops = r.drops; S.teams = r.teams; S.tz = r.tz; S.offset = r.offset; } } catch (x) {}
-  try { const c = JSON.parse(localStorage.getItem('jpRefShots') || 'null'); if (c && Date.now() - c.t < 12 * 3600e3) S.shots = c.s || {}; } catch (x) {}
+  try { const c = JSON.parse(localStorage.getItem('jpRefShots') || 'null'); if (c && c.s) Object.keys(c.s).forEach(k => { if (linkExpiry(c.s[k]) > Date.now()) S.shots[k] = c.s[k]; }); } catch (x) {}
 }
 async function getShot(it) {
   const k = key(it); if (S.shots[k]) return; if (!it.web || !it.msg) { S.shots[k] = 'none'; return; } S.shots[k] = 'loading';
@@ -249,7 +251,7 @@ function render() {
 function gp(n) { n = +n || 0; return n >= 1e9 ? (Math.round(n / 1e7) / 100) + 'b' : n >= 1e6 ? (Math.round(n / 1e5) / 10) + 'm' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n); }
 function valueCell(it) {
   if (it.pet) return esc(it.pet.replace(/ \((auto|manual)\)$/, ''));
-  if (it.cap && it.raw > it.cap) return '<div style="display:flex;align-items:center;gap:8px"><span style="color:#F0B43C;font-weight:600">' + gp(it.cap) + '</span><span class="mono" style="font-size:9px;color:#121416;background:#F0B43C;border-radius:3px;padding:1px 5px">CAPPED</span></div><div style="font-size:11.5px;color:#8C9298;margin-top:3px">Item is worth ' + gp(it.raw) + '. Counts as the ' + gp(it.cap) + ' cap.</div>';
+  if (it.cap && it.raw > it.cap) return '<div style="display:flex;align-items:center;gap:8px"><span style="color:#F0B43C;font-weight:600">' + gp(it.cap) + '</span><span class="mono" style="font-size:9px;color:#121416;background:#F0B43C;border-radius:3px;padding:1px 5px">CAPPED</span></div><div style="font-size:11.5px;color:#8C9298;margin-top:3px">Original Value: ' + gp(it.raw) + '</div>';
   return esc(it.value || '—');
 }
 function startEdit() { const it = selItem(); const pt = it.pet || ''; S.edit = { team: it.team, player: it.player, drop: it.drop, q: '', time: localInput(it), note: (it.note || '').replace(/(^| · )Checked by [^·]+$/, ''), pet: /\(manual\)$/.test(pt) ? (/^Pet Lock/.test(pt) ? 'lock' : 'nolock') : 'auto' }; S.mode = 'edit'; render(); }
